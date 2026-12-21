@@ -1,0 +1,1765 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usepackage{longtable}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\AtBeginDocument{\pdflinkmargin=0pt}
+\usepackage[capitalise,nameinlink]{cleveref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Mod}{Mod}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\End}{End}
+\newcommand{\kk}{\mathfrak k}
+\newcommand{\ft}{\mathfrak t}
+\newcommand{\zz}{\mathfrak z}
+\newcommand{\spl}{\mathfrak{sp}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Al}{\mathfrak A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathsf T}
+\newcommand{\np}[1]{\hyperref[n:#1]{p.\,\pageref*{n:#1}}}
+\newcommand{\ns}[1]{\hyperref[#1]{\S\ref*{#1}}}
+\title{Simple Lyapunov spectra for Goldman volume on character varieties of compact simple groups}
+\author{Joshua Paik\thanks{Independent researcher.} \and Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School
+of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership
+with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $K$ be a compact connected simple Lie group and $S$ a closed surface of genus at least two. Over a component of a
+stratum of abelian differentials, the Teichm\"uller flow lifts to the flat bundle whose fibre is a component of the
+character variety $\Hom(\pi_1S,K)/K$, and its derivative along the fibre is a symplectic cocycle on the cohomology
+$H^1(S;\kk_{\Ad\rho})$. We prove that for the product of the Masur--Veech measure and Goldman's symplectic volume this
+cocycle has simple Lyapunov spectrum, with every exponent in $(-1,1)$. In genus two we treat the component of the trivial
+representation. The main new step is a shift-of-argument computation, valid for every compact simple group, showing that
+the conjugacy classes of the holonomies of the curves $T_a^j(b)$, $j\ge 0$, determine the holonomies of $a$ and $b$ up to
+conjugation to first order. It proves a generic-pair form of a spanning statement of Pickrell and Xia.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 37D25, 37A20, 32G15, 57K20.
+
+\noindent\textit{Keywords.} Teichm\"uller flow, character variety, Goldman symplectic form, Lyapunov spectrum, Dehn twist.
+
+\section{Introduction}\label{sec:intro}
+The Teichm\"uller flow acts on each stratum of unit-area abelian differentials, and its derivative on the first
+cohomology of the surface is the Kontsevich--Zorich cocycle. Masur and Veech constructed its invariant
+measures~\cite{Masur,Veech}. For these measures Forni proved that the nontrivial exponents are nonzero~\cite{Forni}.
+Avila and Viana proved that they are distinct~\cite{AV}, as Kontsevich and Zorich had
+conjectured~\cite{Kontsevich,Zorich}.
+
+Coefficients in a compact group give a second cocycle over the same flow. Fix a compact connected Lie group $K$ and a
+closed oriented surface $S$. The mapping class group acts on the character variety $\Hom(\pi_1S,K)/K$ preserving the
+symplectic form of Goldman~\cite{Goldman}, and the action is ergodic on each component, as Goldman proved for
+$K=\SU(2)$~\cite{Goldman97} and Pickrell and Xia for every compact connected $K$~\cite[Theorem~0.1 and
+Corollary~0.2]{PX}. Forni and Goldman lifted the Teichm\"uller flow to the flat bundle over a stratum component whose
+fibre is a component of the character variety and proved that the lift is strongly mixing for the product of the
+Masur--Veech measure and the symplectic volume~\cite[Theorem~4.2]{FG}. The derivative of the lift along the fibre maps
+$H^1(S;\kk_{\Ad\rho})$, the cohomology with coefficients in the adjoint representation, to the corresponding space at
+the image character, and these maps form a symplectic cocycle. Forni, Goldman, Lawton and Matheus studied its exponents
+at invariant $\SU(2)$ characters over two Teichm\"uller curves~\cite[Theorems~0.1 and~0.2]{FGLM}. Shmalo and
+Paik~\cite{SP} proved that over closed Teichm\"uller geodesics there are invariant sets of characters on which the
+vertical spectrum is simple, and~\cite{PS} carries this to every rank and genus. Closed orbits carry no Masur--Veech
+mass, and the characters found there form sets of Goldman measure zero, so those results say nothing about a typical
+point of $\cX$. Here we treat the smooth measure.
+
+\begin{theorem}\label{thm:main}
+Let $K$ be a compact connected simple Lie group, $S$ a closed oriented surface of genus $g\ge2$, $\cH$ a connected
+component of a stratum of unit-area abelian differentials on $S$, and $\tau\in\pi_1(K)$, with $\tau=0$ when $g=2$. Let
+$\mu$ be the probability on the flat bundle $\cX$ over $\cH$ with fibre the component $Y_\tau$ of the character variety
+that is locally the product of the Masur--Veech measure and the normalized Goldman volume, and let $A_E$ be the
+derivative cocycle of the lifted Teichm\"uller flow on the vertical bundle $E$, with fibres $E_\rho=H^1(S;\kk_{\Ad\rho})$
+of dimension $2m$, $m=(g-1)\dim K$, measured in the Hodge norm. Then for $\mu$-almost every point \leavevmode\phantomsection\label{n:GRintropositives}the Lyapunov spectrum
+of $A_E$ is
+\[
+1>\lambda_1>\lambda_2>\cdots>\lambda_m>0>-\lambda_m>\cdots>-\lambda_1>-1 .
+\]
+Moreover every measurable $SL_2(\R)$-equivariant field of subspaces of a tensor construction on $E$ is invariant under
+\leavevmode\phantomsection\label{n:GRintrosympgroup}$\Sp(E_\rho)$ at almost every point.
+\end{theorem}
+
+The precise setting is in \cref{sec:setting}. The inequalities hold pointwise almost everywhere. That the exponents
+are constant follows from the mixing theorem~\cite[Theorem~4.2]{FG}, whose proof uses the ergodicity theorem of
+Pickrell and Xia~\cite{PX}, and through it their Lemma~2.1.34, discussed before \cref{prop:span}; our proof of the inequalities uses neither.
+
+\begin{remark}\label{rem:product}
+Simplicity of $K$ is needed. For $K=K_1\times K_1$ the fibre, the measure and the cocycle split as products of two
+copies of those for $K_1$ over the same base point. Where the exponents for $K_1$ are constant, as~\cite[Theorem~4.2]{FG}
+gives, the two factors have the same spectrum and every exponent has multiplicity at least two. In genus two the restriction $\tau=0$ enters only through the configuration used in
+\cref{lem:threetori}(b) and \cref{lem:rankone}, which we construct in the component of the trivial representation.
+\end{remark}
+
+Avila and Viana code the Teichm\"uller flow by Rauzy--Veech induction, on which the Kontsevich--Zorich cocycle is locally
+constant, and check pinching and twisting for its monodromy. The fibre cocycle here depends on a point of the character
+variety, which has no finite alphabet, and the twisting conditions are not available in that form. We follow instead the
+route through invariant subbundles opened by Filip~\cite{Filip} and Eskin, Filip and Wright~\cite{EFW}, together with
+the boundary theory of Bader and Furman~\cite{BF}. A measurable invariant subbundle is flat for the Hodge metric along
+Teichm\"uller disks, depends polynomially on period coordinates, and is therefore invariant under the infinitesimal
+action of the base monodromy. At a character $\rho$ whose holonomy around $c$ is regular, the derivative of the power $T_c^k$ of a Dehn twist
+is a symplectic map, the derivative of a twist flow at a fixed time, times $I+kN_c=\exp(kN_c)$, where the nilpotent
+shear $N_c$ is built from the differentials of the eigenangles
+of $\rho(c)$; this comes from Goldman's description of twist flows~\cite[Theorem~4.7]{Goldman86}. The proof therefore
+needs two statements: the eigenangle differentials of the curves in the monodromy span the cotangent space of the
+character variety, and the shears generate the symplectic Lie algebra.
+
+The first statement is a question about pairs. If $a$ and $b$ cross once with holonomies $A$ and $B$, the curves
+$T_a^j(b)$ have holonomies conjugate to $A^jB$. Because $A$ generates a dense subgroup of its torus $T_A$, the classes of
+$A^jB$ control the centralizers $\zz(sB)$, $s\in T_A$, and what is needed is that these span the orthogonal complement
+of $(1-\Ad_{B^{-1}})\zz(A)$. Pickrell and Xia state a form of this with the exceptional set in one factor uniform in
+the other~\cite[Lemma~2.1.34]{PX}. Their proof uses
+the expansion~\cite[(2.1.38)]{PX} of $\log(he^x)$ to first order in $y=\log h$; the coefficient of $\ad(x)^n(y)$ there
+is the Bernoulli number $B_n/n!$, which vanishes for odd $n\ge3$, so the first-order terms span at most
+$3r+|\Phi^+|$ dimensions, fewer than $\dim\kk$ once the number of positive roots exceeds twice the rank. We prove the generic-pair
+statement by a shift of argument in the sense of Mishchenko and Fomenko~\cite{MF}: for generic $\xi\in\kk$ the
+centralizers $\zz(x+\xi)$, $x\in\ft$, span $[\xi,\ft]^\perp$ (\cref{prop:span}). Expanding $x=y/\varepsilon$ to
+second order in $\varepsilon$ turns the statement into identities on zero-sum triples of roots, which separate into the
+rank-two systems $A_2$, $B_2$ and $G_2$. In genus two the holonomies also satisfy the surface relation, and one more
+configuration is needed (\cref{lem:threetori}).
+
+For the second statement, the shears of two curves crossing once generate a copy of $\mathfrak{sl}_2$ in each plane of a
+singular value decomposition of the pairing matrix given by Goldman's product formula~\cite[Theorem~3.5]{Goldman86}, and
+a third curve couples these planes. That this works for generic characters reduces to a property of the inverse Cartan
+matrix (\cref{lem:weights}). The curves come from the polygon of a standard permutation: every letter gives a cylinder
+whose twist lies in the monodromy of the stratum component (\cref{fig:polygon}), as in the work of
+Guti\'errez-Romo on Rauzy--Veech groups~\cite[Lemma~2.4]{GR}.
+
+\Cref{sec:setting} fixes notation. \Cref{sec:curves} constructs the curves, \cref{sec:recover} proves the spanning
+statement and \cref{sec:generate} the generation statement. \Cref{sec:hodge,sec:poly,sec:inv} show that invariant
+subspace fields are invariant under the full symplectic group, and \cref{sec:gaps} derives the strict gaps.
+
+\section{Setting}\label{sec:setting}
+
+\subsection{Compact groups}\label{sec:groups}
+Throughout, \leavevmode\phantomsection\label{n:K}$K$ is a compact connected simple Lie group with Lie algebra \leavevmode\phantomsection\label{n:kk}$\kk$ and $\langle\,,\rangle$ is a
+fixed $\Ad$-invariant inner product on $\kk$. Fix a maximal torus $T$ with Lie algebra \leavevmode\phantomsection\label{n:ft}$\ft$ of dimension
+\leavevmode\phantomsection\label{n:r}$r$, the rank. \leavevmode\phantomsection\label{n:GJroots}On $\kk_\C=\ft_\C\oplus\bigoplus_{\alpha\in\Phi}\kk_\alpha$ let \leavevmode\phantomsection\label{n:Phi}$\Phi$ be the roots,
+$\Phi^+$ a positive system and $\Delta=\{\alpha_1,\dots,\alpha_r\}$ its simple roots. Extend $\langle\,,\rangle$
+complex bilinearly, choose \leavevmode\phantomsection\label{n:Ealpha}$E_\alpha\in\kk_\alpha$ with $\langle E_\alpha,E_{-\alpha}\rangle=1$ and
+$\overline{E_\alpha}=E_{-\alpha}$ for the conjugation of $\kk_\C$ fixing $\kk$ (rescale $E_{\pm\alpha}$ by inverse positive
+factors), so that $\sum_\alpha x_\alpha E_\alpha\in\kk$ exactly when $x_{-\alpha}=\overline{x_\alpha}$, and let
+$H_\alpha\in\ft_\C$ be defined by $\langle H_\alpha,h\rangle=\alpha(h)$. Invariance gives
+\leavevmode\phantomsection\label{n:GPsalpha}$[E_\alpha,E_{-\alpha}]=H_\alpha$, and $\alpha\mapsto H_\alpha$ is linear. Roots take imaginary values on $\ft$. We write
+\leavevmode\phantomsection\label{n:realroots}$\tilde\alpha=-i\alpha|_\ft\in\ft^*$ for the real root and $\tilde H_\alpha=-iH_\alpha\in\ft$ for its metric dual,
+so that $\langle\tilde H_\alpha,h\rangle=\tilde\alpha(h)$, the Gram matrix of the $\tilde\alpha_i$ is the usual positive
+definite one, and $s^\alpha=e^{i\tilde\alpha(x)}$ for $s=e^x$, $x\in\ft$. For $s\in T$ write $s^\alpha$ for the
+eigenvalue of $\Ad_s$ on $\kk_\alpha$.
+
+\leavevmode\phantomsection\label{n:GPadjoints}For $h\in K$ let \leavevmode\phantomsection\label{n:zz}$\zz(h)=\ker(\Ad_h-1)$ and for $x\in\kk$ let $\zz(x)=\ker\ad x$. Every element lies in a maximal
+torus, so $\dim\zz(h)\ge r$; $h$ is \emph{regular} if equality holds, and then $\zz(h)$ is the Lie algebra of the
+maximal torus \leavevmode\phantomsection\label{n:TA}$T_h$ through $h$. The set \leavevmode\phantomsection\label{n:Kreg}$K_{\rm reg}$ of regular elements is open and dense, and its
+complement is a finite union of submanifolds of codimension at least three (\cite[\S2.1]{PX}). Hence the complement in
+a connected manifold of the preimage of $K\setminus K_{\rm reg}$ under finitely many submersions to $K$ is connected.
+On $K_{\rm reg}$ the orthogonal projection \leavevmode\phantomsection\label{n:pih}$\pi_h$ onto $\zz(h)$ is real analytic.
+
+\begin{lemma}\label{lem:Q}
+There is a real-analytic map \leavevmode\phantomsection\label{n:Q}$Q:K\to\End(\kk)$ with $\operatorname{im}Q(h)=\zz(h)$ for regular $h$ and $Q(h)=0$
+otherwise.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{n:GPcharpoly}Let $p_h(\lambda)=\det(\lambda-\Ad_h)$. Since $1$ is an eigenvalue of $\Ad_h$ of multiplicity at least $r$ for every
+\leavevmode\phantomsection\label{n:GPqreduced}$h$, the division $p_h(\lambda)=(\lambda-1)^rq_h(\lambda)$ is exact, so the coefficients of $q_h$ are polynomials in
+those of $p_h$. Put $Q(h)=q_h(\Ad_h)$. As $\Ad_h$ is diagonalizable, $Q(h)$ acts on the eigenspace of $\lambda$ by
+$q_h(\lambda)$. This vanishes for $\lambda\neq1$, and $q_h(1)\neq0$ exactly when $h$ is regular.
+\end{proof}
+
+\leavevmode\phantomsection\label{n:GPlocalclass}A \emph{local class function} at $h$ is a smooth function near $h$ invariant under conjugation by elements of $K$ near
+\leavevmode\phantomsection\label{n:GPgrad}the identity. For such $f$ write $\nabla f(h)$ for the element of $\kk$ with
+$\frac{d}{d\varepsilon}f(e^{\varepsilon Y}h)|_0=\langle\nabla f(h),Y\rangle$. It lies in $\zz(h)$, the normal space of
+the conjugacy class, and at a regular $h$ these gradients span $\zz(h)$, because $(gT_h,t)\mapsto gtg^{-1}$ is a diffeomorphism from a
+neighbourhood of $(T_h,h)$ in $(K/T_h)\times T_h$ onto a neighbourhood of $h$, so local class functions restrict to
+arbitrary smooth functions on a transversal piece of $T_h$. Global class functions need not do this: in $\mathrm{SO}(3)$
+the rotation by $\pi$ is regular, and a half-turn about a perpendicular axis fixes it and reverses its centralizer,
+so every class function on $\mathrm{SO}(3)$ has zero gradient there.
+
+\subsection{Representation spaces}\label{sec:reps}
+Let \leavevmode\phantomsection\label{n:GRrepssurface}$S$ be a closed oriented surface of genus $g\ge2$ with base point $*$ and \leavevmode\phantomsection\label{n:pi}$\pi=\pi_1(S,*)$. The components
+of $\Hom(\pi,K)$ are the sets \leavevmode\phantomsection\label{n:Homtau}$\Hom_\tau$, \leavevmode\phantomsection\label{n:GRrepsobstruction}$\tau\in\pi_1(K)$, of representations with obstruction class
+$\tau$~\cite[\S4.3.1]{FG}, \cite[Appendix~A]{PX}. For \leavevmode\phantomsection\label{n:GRrepsrepresentation}$\rho\in\Hom(\pi,K)$ let \leavevmode\phantomsection\label{n:zrho}$\zz(\rho)=\bigcap_\gamma
+\zz(\rho(\gamma))$ and let $Z_K(\rho)$ be the centralizer of the image. The set \leavevmode\phantomsection\label{n:Homs}$\Hom^s_\tau$ of $\rho$ with
+$\zz(\rho)=0$ is an open subset and a real-analytic manifold of dimension $(2g-1)\dim K$, with tangent space the cocycles
+$Z^1(\pi;\kk_{\Ad\rho})$, $w(\gamma\delta)=w(\gamma)+\Ad_{\rho(\gamma)}w(\delta)$, a cocycle $w$ being the derivative of
+$\exp(\varepsilon w(\gamma))\rho(\gamma)$~\cite[\S1]{Goldman}. Coboundaries $\delta X(\gamma)=X-\Ad_{\rho(\gamma)}X$ are
+tangent to conjugation. Let
+\leavevmode\phantomsection\label{n:GRrepscenter}\leavevmode\phantomsection\label{n:Y}\leavevmode\phantomsection\label{n:m}\[
+Y=Y_\tau=\{\rho\in\Hom^s_\tau:\ Z_K(\rho)=Z(K)\}/K,\qquad m=(g-1)\dim K .
+\]
+It is a manifold of dimension $2m$ with tangent space \leavevmode\phantomsection\label{n:E}$E_\rho=H^1(\pi;\kk_{\Ad\rho})=H^1(S;\kk_{\Ad\rho})$ and
+Goldman's symplectic form \leavevmode\phantomsection\label{n:omega}$\omega$, cup product followed by $\langle\,,\rangle$~\cite{Goldman}. Its volume is
+finite, and \leavevmode\phantomsection\label{n:eta}$\eta$ denotes the normalized Liouville measure. \Cref{lem:laws}(i) shows that $Y$ is conull in
+$\Hom^s_\tau/K$. The group \leavevmode\phantomsection\label{n:Mod}$\Mod(S)$ of isotopy classes of orientation-preserving diffeomorphisms fixing $*$
+acts on $\Hom(\pi,K)$ by $\rho\mapsto\rho\circ\varphi_*^{-1}$, preserving each $\Hom_\tau$, $\Hom^s_\tau$ and $\omega$.
+The complement of $\Hom^s_\tau$ in $\Hom_\tau$ has dimension at most $(2g-1)\dim K-\operatorname{rank}K$.
+Indeed, in the notation of the proof of \cref{lem:connected} below, every lift of a representation with a nonzero
+infinitesimal centralizer lies in $\mathcal R_\tau\setminus\mathcal U$, since its first pair already has a nonzero
+common infinitesimal centralizer, and the dimension bound proved there descends through the finite covering. Thus
+$\Hom^s_\tau$ is conull for the top-dimensional Lebesgue class.
+
+\begin{lemma}\label{lem:connected}
+The manifold $\Hom^s_\tau$ is connected for every obstruction class $\tau$.
+\end{lemma}
+\begin{proof}
+Write \leavevmode\phantomsection\label{n:connH}$H$ for the simply connected cover $\widetilde K$ of $K$, \leavevmode\phantomsection\label{n:GRrepsdimcover}$n=\dim H$ and
+$r=\operatorname{rank}H$. In the \leavevmode\phantomsection\label{n:GRrepscommutator}standard handle presentation put\leavevmode\phantomsection\label{n:connR}
+\[
+ \mathcal R_\tau=\left\{(A_1,B_1,\dots,A_g,B_g)\in H^{2g}
+       \mathrel{}\bigg|\mathrel{} \prod_{i=1}^g[A_i,B_i]=\tau\right\},
+ \qquad [A,B]=ABA^{-1}B^{-1},
+\]
+viewing $\tau$ in the central covering kernel. Its locus
+$\mathcal R^s_\tau$ with zero common infinitesimal centralizer covers
+$\Hom^s_\tau$ by lifting the generators, and has dimension $(2g-1)n$.
+We prove that $\mathcal R^s_\tau$ is connected. All dimension arguments
+below are for real semialgebraic sets, in a compact matrix realization.
+
+First the exceptional subset\leavevmode\phantomsection\label{n:connD}
+\[
+ \mathcal D=\{(A,B)\in H^2:\ \zz(A)\cap\zz(B)\ne0\}
+\]
+has codimension at least $2r$. Indeed such a pair belongs to a conjugate
+of $L^2$ for \leavevmode\phantomsection\label{n:GRrepscentli}$L=Z_H(X)$ with some nonzero $X$ in a fixed Cartan algebra.
+There are finitely many possibilities for $L$. Indeed centralizers of tori
+are connected, and their Lie algebras are specified by the roots
+vanishing on $X$. The union of conjugates has dimension at most
+$n+\dim L$, by the parameter space $H\times_L L^2$.
+To see that $n-\dim L\ge 2r$, take $X$ in a closed dominant chamber.
+At least one simple root is positive on $X$. For each vertex of
+the Dynkin diagram take the sum of simple roots on the path from
+that fixed positive vertex to the given one. Each sum is a root
+by the root-string property, since appending the next vertex pairs
+negatively with the preceding sum. These $r$ distinct positive roots
+are positive on $X$, and each contributes a real plane outside the
+centralizer. Thus $H^2\setminus\mathcal D$ is connected. A path
+between any two of its points can be perturbed relative to its
+endpoints to miss the finitely many smooth strata of codimension
+at least two.
+
+Next, every fiber of the commutator map $H^2\to H$ is nonempty
+by Goto's theorem~\cite{Goto} and connected by the group-valued
+moment map theorem~\cite[Corollary~3.13]{MeinrenkenNotes}.
+Each fiber has dimension at most $n+r$. Indeed partition the first
+coordinate $A$ according to \leavevmode\phantomsection\label{n:GRrepscentraldim}$s=\dim\zz(A)$. Its locus has dimension
+at most $n-s+r$ since a conjugacy class has dimension $n-s$ and
+there are at most $r$ torus parameters. For fixed $A$, the equation
+\leavevmode\phantomsection\label{n:GRrepscommvalue}$[A,B]=u$ says $BA^{-1}B^{-1}=A^{-1}u$, so the choices of $B$
+are empty or a coset of a group of dimension $s$. This proves the
+bound even over exceptional values of the commutator.
+
+Let \leavevmode\phantomsection\label{n:connU}$\mathcal U$ consist of the tuples in $\mathcal R_\tau$ for
+which $(A_1,B_1)\notin\mathcal D$. They all belong to $\mathcal R^s_\tau$.
+Forgetting the last pair defines a proper surjection from $\mathcal U$
+to the connected base
+$(H^2\setminus\mathcal D)\times H^{2g-4}$ with connected fibers. The last commutator has a prescribed value, and properness follows
+by taking the inverse image of a compact subset of this base in
+the compact space $\mathcal R_\tau$. Hence $\mathcal U$ is connected,
+since a separation would project to two disjoint nonempty closed
+sets covering the base. On the complement, the first pair has
+dimension at most $2n-2r$, the middle pairs are arbitrary, and
+the last pair has dimension at most $n+r$ given the others. Thus
+\[
+ \dim(\mathcal R_\tau\setminus\mathcal U)
+ \le (2n-2r)+(2g-4)n+(n+r)=(2g-1)n-r.
+\]
+Consequently $\mathcal U$ is dense in the smooth manifold
+$\mathcal R^s_\tau$, which is connected as claimed. Projection to $K$
+gives the assertion.
+\end{proof}
+
+\subsection{Strata and the flat bundle}\label{sec:strata}
+Let \leavevmode\phantomsection\label{n:H}$\cH$ be a connected component of a stratum of unit-area abelian differentials on $S$ with zero set
+\leavevmode\phantomsection\label{n:Sigma}$\Sigma$. Marked translation surfaces in $\cH$, with markings $(S,\Sigma)\to(X,\text{zeros})$ up to isotopy
+relative to $\Sigma$, \leavevmode\phantomsection\label{n:GJperiod}have local period coordinates in $H^1(S,\Sigma;\C)$, and the mapping class group of
+$(S,\Sigma)$ acts on them. Fix a torsion-free subgroup of finite index of the pure mapping class group of $(S,\Sigma)$
+and let \leavevmode\phantomsection\label{n:Cc}$\mathcal C$ be a component of the quotient of the marked space lying over $\cH$; it is a manifold and
+a finite cover of $\cH$. Write \leavevmode\phantomsection\label{n:G}$G=SL_2(\R)$, \leavevmode\phantomsection\label{n:at}$a_t=\operatorname{diag}(e^t,e^{-t})$, $r_\theta$ for the
+rotations and $u_b$ for the upper unipotents. Forgetting $\Sigma$ gives the monodromy
+$\pi_1(\mathcal C)\to\Mod(S)/\text{inner}$, which acts on $Y$. Let
+\leavevmode\phantomsection\label{n:GJcover}\leavevmode\phantomsection\label{n:cX}\[
+\cX=\widetilde{\mathcal C}\times_{\pi_1(\mathcal C)}Y ,
+\]
+a flat bundle with fibre $Y$. The action of $G$ on $\mathcal C$ lifts to $\cX$ by flat transport, and \leavevmode\phantomsection\label{n:mu}$\mu$ is
+the $G$-invariant probability that is locally the product of the Masur--Veech probability~\cite{Masur,Veech} and $\eta$.
+The vertical bundle \leavevmode\phantomsection\label{n:GRstratavertical}$E\to\cX$ has fibres $E_\rho$, and \leavevmode\phantomsection\label{n:AE}$A_E(g_0,x):E_x\to E_{g_0x}$ is flat transport, the
+derivative of the lifted action along the fibre. \leavevmode\phantomsection\label{n:GJhodge}The \emph{Hodge norm} of a class in $E_x$ is the $L^2$ norm of its
+harmonic representative for the conformal structure of the translation surface and the flat metric connection on
+$\kk_{\Ad\rho}$. It is invariant under the monodromy and under rotations. \Cref{thm:main} for $\mathcal C$ implies it for
+$\cH$, since the transported norms and the normalized measure pass to the quotient.
+
+\subsection{Twists}\label{sec:twists}
+Let \leavevmode\phantomsection\label{n:alcove}$\Al\subset\ft$ be an open alcove of the affine Weyl group of the universal cover of $K$; $\exp$ maps $\Al$
+to regular elements. \leavevmode\phantomsection\label{n:GJframe}For a based loop $c$ representing a simple nonseparating curve and $\rho$ with $C=\rho(c)$ regular,
+a \emph{frame} is a coset $gT$ with $g^{-1}Cg\in\exp(\Al)$. There are finitely many, and the pairs $(\rho,gT)$ form a
+finite cover \leavevmode\phantomsection\label{n:Ytilde}$\widetilde Y_c$ of the open set $Y_c\subset Y$ where $\rho(c)$ is regular. On it put
+\leavevmode\phantomsection\label{n:GJlog}\leavevmode\phantomsection\label{n:theta}\leavevmode\phantomsection\label{n:iota}\leavevmode\phantomsection\label{n:hc}\[
+\theta_c(\rho,gT)=\log_\Al(g^{-1}Cg)\in\Al,\qquad \iota_C X=\Ad_gX\in\zz(C)\quad(X\in\ft),
+\qquad h^c_X=\langle X,\theta_c\rangle .
+\]
+The function $h^c_X$ is locally the composition of $\rho\mapsto\rho(c)$ with a local class function whose gradient at $C$ is
+$\iota_CX$. Choose a based loop $d$ meeting $c$ once, so that $\pi$ is generated by $\pi_1(S\setminus c)$ and $d$. For
+$s\in\ft$ let \leavevmode\phantomsection\label{n:Phic}$\Phi_{c,s}(\rho)$ agree with $\rho$ on $\pi_1(S\setminus c)$ and send $d$ to
+$\rho(d)\exp(\iota_Cs)$; it keeps the frame. By~\cite[Theorem~4.7]{Goldman86}, $t\mapsto\Phi_{c,tX}$ is the Hamiltonian
+flow of $h^c_X$ for $\omega$, with our sign convention for $\omega$. \leavevmode\phantomsection\label{n:GJtwist}The Dehn twist about $c$ fixes $\pi_1(S\setminus c)$
+and sends $d$ to $dc^{\pm1}$; orienting $c$ suitably, $T_c(\rho)=\Phi_{c,\theta_c(\rho)}(\rho)$, and $T_c$ lifts to
+$\widetilde Y_c$ keeping the frame, since $\rho(c)$ does not change. As $\theta_c\circ\Phi_{c,s}=\theta_c$, we get
+$T_c^k=\Phi_{c,k\theta_c}$. Since the flows commute and preserve $\omega$, differentiation gives
+\leavevmode\phantomsection\label{n:GJidentity}\leavevmode\phantomsection\label{n:Nc}\begin{equation}\label{eq:twist}
+D(T_c^k)_\rho=D(\Phi_{c,s})_\rho\big|_{s=k\theta_c(\rho)}\,\big(I+kN_c(\rho)\big),\qquad
+N_c=\sum_{i=1}^r X_{h_i}\otimes dh_i,
+\end{equation}
+\leavevmode\phantomsection\label{n:GJbasis}where $h_i=h^c_{v_i}$ for an orthonormal basis $v_1,\dots,v_r$ of $\ft$ \leavevmode\phantomsection\label{n:GJham}and $X_h$ is the Hamiltonian vector field of
+$h$. The functions $h_i$ Poisson commute, so $N_c^2=0$, and $\omega(N_cu,v)=\pm\sum_idh_i(u)dh_i(v)$ is symmetric:
+$N_c\in\spl(E_\rho)$. Under the isomorphism $\spl(E_\rho)\cong\Sym^2E_\rho^*$, $A\mapsto\frac12\omega(A\cdot,\cdot)$,
+\leavevmode\phantomsection\label{n:GJbracket}brackets become Poisson brackets of quadratic forms, with $\{\ell,m\}=\omega^{-1}(\ell,m)$ for linear forms, and $N_c$
+corresponds up to sign to \leavevmode\phantomsection\label{n:qc}$q_c=\frac12\sum_i(dh_i)^2$. We write \leavevmode\phantomsection\label{n:Lambdac}$\Lambda_c=\operatorname{span}\{dh^c_X\}
+\subset E_\rho^*$.
+
+\leavevmode\phantomsection\label{n:GJcross}If $c$ and $d$ cross once at $p$ and $C$, $D$ are their holonomies based at $p$, Goldman's product
+formula~\cite[Theorem~3.5]{Goldman86} gives $\{h^c_X,h^d_Y\}(\rho)=\epsilon\langle\iota_CX,\iota_DY\rangle$ with
+$\epsilon=\pm1$ the intersection sign, and the bracket vanishes for disjoint curves. Let \leavevmode\phantomsection\label{n:Mcd}$M_{cd}$ be the matrix
+$(\langle\iota_Cv_i,\iota_Dv_j\rangle)_{ij}$; then $M_{cd}M_{cd}^\T$ represents $\pi_C\pi_D\pi_C$ on $\zz(C)$ in the
+basis $\iota_Cv_i$.
+
+\section{Curves in the monodromy of a stratum}\label{sec:curves}
+\leavevmode\phantomsection\label{n:GJletters}Let \leavevmode\phantomsection\label{n:alphabet}$\cA$ be an alphabet of $d=2g+|\Sigma|-1$ letters. A permutation $\Pi=(\Pi_t,\Pi_b)$, two orderings of $\cA$, is
+\leavevmode\phantomsection\label{n:GJstandard}\emph{standard} if the first letter $a$ of the top row is the last of the bottom row and the first letter $b$ of the
+bottom row is the last of the top row. Every Rauzy class contains a standard permutation~\cite{Rauzy},
+\cite[Proposition~3.5]{Delecroix}, and the Rauzy classes correspond to the components of strata with a chosen
+zero~\cite[Theorem~3.19]{Delecroix}. \leavevmode\phantomsection\label{n:GJinverted}Two letters are \emph{inverted} if their orders in the two rows differ; $a$ and $b$
+are inverted with every other letter.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.5]
+\fill[gray!25] (1,1)--(2,1)--(3,-1)--(2,-1)--cycle;
+\draw[thick] (0,0)--(1,1)--(2,1)--(3,1)--(4,0)--(3,-1)--(2,-1)--(1,-1)--cycle;
+\node at (0.35,0.7) {$a$}; \node at (1.5,1.2) {$c$}; \node at (2.5,1.2) {$d$}; \node at (3.65,0.7) {$b$};
+\node at (0.35,-0.7) {$b$}; \node at (1.5,-1.2) {$d$}; \node at (2.5,-1.2) {$c$}; \node at (3.65,-0.7) {$a$};
+\draw[dashed,thick] (1.5,1)--(2.5,-1);
+\draw[dotted,thick] (0.5,0.5)--(3.5,-0.5);
+\fill (2,0) circle (1.2pt); \node at (2.18,0.12) {$*$};
+\node at (1.72,0.5) {$\gamma_c$}; \node at (0.95,0.08) {$\gamma_a$};
+\end{tikzpicture}
+\caption{The polygon of the standard permutation $(a\,c\,d\,b \,/\, b\,d\,c\,a)$ of $\cH(2)$ with $\zeta_a=1+i$,
+$\zeta_b=1-i$, $\zeta_c=\zeta_d=1$. Sides with the same letter are glued by translation. The shaded parallelogram is the
+convex hull of the two sides $c$; it closes up to a cylinder with core $\gamma_c$ (dashed), and shearing it once round is
+a loop in the stratum with monodromy the Dehn twist about $\gamma_c$. The core $\gamma_a$ (dotted) crosses $\gamma_c$
+once because $a$ and $c$ are inverted. The segments from $*$ to the midpoints of the two sides $c$ form the based loop
+$u_c$.}\label{fig:polygon}
+\end{figure}
+
+\begin{lemma}\label{lem:polygon}
+Let $\Pi$ be a standard permutation whose Rauzy class corresponds to $\cH$. \leavevmode\phantomsection\label{n:GJsurface}There are a surface $M\in\cH$ and simple
+closed geodesics \leavevmode\phantomsection\label{n:gamma}$\gamma_\alpha$ on $M$, one for each letter $\alpha\in\cA$, with the following properties.
+\begin{enumerate}
+\item for each $\alpha$ there is a loop in $\cH$ based at $M$ whose monodromy is the Dehn twist about $\gamma_\alpha$;
+\item $\gamma_\alpha$ and $\gamma_\beta$, $\alpha\ne\beta$, meet in at most one point, transversally, and they meet
+exactly when $\alpha$ and $\beta$ are inverted;
+\item Fix an interior point $*$ of the polygon in the proof. For each $\alpha$ let $u_\alpha$ be the based loop made of
+the segments from $*$ to the midpoints of the two sides labelled $\alpha$. These loops meet only at $*$, and
+$u_\alpha$ is freely homotopic to $\gamma_\alpha$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{n:GJside}Put $\zeta_a=1+i$, $\zeta_b=1-i$ and $\zeta_\alpha=1$ for the other letters. The top broken line through the partial sums
+of $\zeta$ in the order of $\Pi_t$ stays at height $1$ between its first and last sides, and the bottom one at height
+$-1$, \leavevmode\phantomsection\label{n:GJpolygon}so the two broken lines bound a convex polygon $P$ with $2d$ sides, and gluing the two sides with the same label by
+translation gives a translation surface in the component of $\Pi$ (\cref{fig:polygon}); we rescale it to unit area. The
+two sides labelled $\alpha$ are parallel translates of each other, so their convex hull is a parallelogram contained in
+$P$, and gluing identifies two of its opposite sides. \leavevmode\phantomsection\label{n:GJcylinder}Its image is a cylinder $C_\alpha$ whose core $\gamma_\alpha$ is
+the image of the segment joining the midpoints of the two sides $\alpha$. \leavevmode\phantomsection\label{n:GJshear}In coordinates on $C_\alpha$ of circumference $c$ and height $h$, cutting
+along a boundary circle and regluing after the shear $(x,y)\mapsto(x+tcy/h,y)$, $0\le t\le1$, changes the period of the
+side $\alpha$ by $t$ times the circumference vector and no other period, and keeps the area. At $t=1$ the surface is $M$
+again, the shear is the affine Dehn twist about $\gamma_\alpha$, and the marking is composed with that twist; this is
+the loop in (1)~\cite[Lemma~2.4]{GR}. Two such segments are chords of the convex polygon $P$ and meet at most once; their
+endpoints interleave exactly when the letters are inverted, and since each core crosses the boundary of $P$ only at the
+midpoints of its own sides, this proves (2). The radial segments from $*$ to distinct boundary points meet only at $*$,
+which gives (3).
+\end{proof}
+
+Let \leavevmode\phantomsection\label{n:Int}$\mathrm{Int}$ be the intersection matrix of the classes of the loops $u_\alpha$. It has rank $2g$, since
+these classes span $H_1(S)$, and the rows of $a$ and $b$ are independent, since $\mathrm{Int}_{ab}=\pm1$ and
+$\mathrm{Int}_{aa}=0$. Extend $\{a,b\}$ to a set \leavevmode\phantomsection\label{n:I}$I$ of $2g$ letters whose rows form a basis of the row space; then
+\leavevmode\phantomsection\label{n:GJminor}the principal minor $\mathrm{Int}_{II}$ is nonsingular.
+
+\begin{lemma}\label{lem:bouquet}
+The loops $u_\alpha$, $\alpha\in I$, generate $\pi$. For $e\in I\setminus\{a,b\}$ there is $f\in I\setminus\{a,b,e\}$
+such that the intersection matrix of $a,b,e,f$ is nonsingular; a regular neighbourhood of $u_a\cup u_b\cup u_e\cup u_f$
+is then a surface of genus two with one boundary circle and connected complement.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{n:GJbouquet}A regular neighbourhood $N$ of the bouquet $\bigcup_{\alpha\in I}u_\alpha$ has Euler characteristic $1-2g$, and the
+intersection form on $H_1(N)$, computed by $\mathrm{Int}_{II}$, is nondegenerate. So $N$ has genus $g$ and one
+boundary circle, its complement in $S$ is a disk, and $\pi_1(N)\to\pi$ is onto. \leavevmode\phantomsection\label{n:GJproj}For the second claim, let $e',f'$ denote
+the projections of the classes of $u_e,u_f$ to the complement, orthogonal for the intersection form, of the plane spanned by the classes of
+$u_a,u_b$. \leavevmode\phantomsection\label{n:GJpairing}The Pfaffian of the intersection matrix of $a,b,e,f$ equals $\pm\,(e'\cdot f')$. The projections of the
+classes in $I\setminus\{a,b\}$ span that complement, on which the form is nondegenerate, and $e'\ne0$, so some $f$ has
+$e'\cdot f'\ne0$. The neighbourhood of the four loops then has genus two and one boundary circle by the same count, and
+the complement of a subsurface with one boundary circle is connected.
+\end{proof}
+
+\begin{definition}\label{def:family}
+Let $\Gamma_0\subset\Mod(S)$ be generated by the Dehn twists about the $\gamma_\alpha$, $\alpha\in\cA$, transported to
+$S$ by the marking of $M$, and let \leavevmode\phantomsection\label{n:F}$\cF$ be the set of simple closed curves $\varphi(\gamma_\alpha)$,
+$\varphi\in\Gamma_0$, $\alpha\in\cA$. It is countable and $\Gamma_0$-invariant, $T_{\varphi(\gamma)}=\varphi T_\gamma
+\varphi^{-1}\in\Gamma_0$, and by \cref{lem:polygon} every element of $\Gamma_0$ is the monodromy of a loop in $\cH$.
+A power of each element of $\Gamma_0$ is the monodromy of a loop in $\mathcal C$.
+\end{definition}
+
+If $u,v$ are based loops meeting once transversally (or, as for the $u_\alpha$, meeting only at the base point with
+interleaved ends), the product $u^jv$ is freely homotopic to $T_u^{\pm j}(v)$, so for $c,e\in\cF$ crossing once the
+curves with holonomies conjugate to $C^jE$, $j\in\Z$, lie in $\cF$, and so does the curve with holonomy conjugate to $CE$.
+
+\section{Recovering the character from eigenangles}\label{sec:recover}
+
+\subsection{Laws of holonomies}
+All measure statements on $\Hom^s_\tau$ refer to its Lebesgue class, which is the class of $\eta$ lifted to
+$\Hom^s_\tau$ (\cref{lem:laws}(i)).
+
+\begin{lemma}\label{lem:laws}
+\begin{enumerate}
+\item[(i)] For almost every $\rho\in\Hom^s_\tau$, $Z_K(\rho)=Z(K)$.
+\item[(ii)] \leavevmode\phantomsection\label{n:GPbased}Let $u,v$ be based loops meeting only at $*$ whose regular neighbourhood is a torus with one boundary circle. The law of
+$(\rho(u),\rho(v))$ is absolutely continuous with respect to Haar measure on $K^2$.
+\item[(iii)] \leavevmode\phantomsection\label{n:GPneigh}If $g\ge3$ and $u_1,\dots,u_4$ are based loops meeting only at $*$ whose regular neighbourhood $N$ has genus two and one boundary
+circle, the law of $(\rho(u_1),\dots,\rho(u_4))$ is absolutely continuous on $K^4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{n:GPcomp}For (ii) and (iii) let $N$ be the neighbourhood and $C=\overline{S\setminus N}$, connected of genus $h\ge1$ with one
+boundary circle. Then $\pi$ is the amalgam of the free groups $\pi_1(N)$ and $\pi_1(C)$ over the boundary, and
+\leavevmode\phantomsection\label{n:GPrestr}$\Hom(\pi,K)$ consists of pairs $(\rho_N,\rho_C)$ with $\rho_N(\partial)=\rho_C(\partial)^{-1}$. The restriction
+$\rho\mapsto\rho_N$ is a submersion at $\rho$ as soon as the boundary map $\rho_C\mapsto\rho_C(\partial)$, a product of
+$h$ commutators, is a submersion at $\rho_C$, which holds when $\zz(\rho_C)=0$~\cite[\S3]{Goldman}. The set where
+$\zz(\rho_C)\ne0$ is a real-analytic subset of $\Hom^s_\tau$, which is connected (\cref{lem:connected}). It is proper:
+choose for one handle of $C$ two regular elements $x,y$ with $\zz(x)\cap\zz(y)=0$, the other generators of $C$ trivial,
+all handles of $N$ but one trivial, and the last handle of $N$ so that the lifted relation in the universal cover
+$\widetilde K$ holds with obstruction $\tau$, which is possible because every element of the compact simply connected
+group $\widetilde K$ is a commutator~\cite{Goto}. Hence the restriction is a submersion off a null set. Since the loops meet only at $*$, $N$ retracts onto their union,
+so they form a free basis of $\pi_1(N)$ and the holonomies in the statement are coordinates of $\rho_N$ on
+$\Hom(\pi_1(N),K)$. The law is therefore absolutely continuous.
+
+\leavevmode\phantomsection\label{n:GPnoncentral}For (i), if $Z_K(\rho)\ne Z(K)$ the image of $\rho$ lies in the centralizer $Z_K(k)$ of a noncentral $k$. Up to
+conjugacy there are finitely many such centralizers, each a closed subgroup $L$ with $\dim L<\dim K$, determined by
+$T$, the roots trivial on $k$ and the stabilizer of $k$ in the Weyl group. Pairs in a conjugate of $L\times L$ form the
+image of a smooth map from a manifold of dimension $\dim K-\dim L+2\dim L<2\dim K$, a Haar null set, and (ii) applied to
+two loops crossing once finishes the proof.
+\end{proof}
+
+\subsection{A shift of argument}
+\begin{proposition}\label{prop:span}
+\leavevmode\phantomsection\label{n:GPshiftxi}For $\xi$ in a nonempty Zariski open subset of $\kk$,
+\leavevmode\phantomsection\label{n:GPshiftperp}\[
+\sum_{x\in\ft}\zz(x+\xi)=[\xi,\ft]^\perp ,\qquad\text{a space of dimension }\dim\kk-r .
+\]
+\end{proposition}
+
+\begin{proof}
+For $\zeta\in\zz(x+\xi)$ and $h\in\ft$ we have $\langle\zeta,[\xi,h]\rangle=\langle\zeta,[x+\xi,h]\rangle=
+-\langle[x+\xi,\zeta],h\rangle=0$\leavevmode\phantomsection\label{n:GPxicomp}, so the left side is contained in the right. Write $\xi=\xi_0+\sum_\alpha\xi_\alpha
+E_\alpha$ and require $\xi_\alpha\ne0$ for every root; then $\ad\xi$ is injective on $\ft$, which gives the dimension.
+
+\leavevmode\phantomsection\label{n:GPnormalbeta}Conversely let $\beta\in\kk$ be orthogonal to $\zz(x+\xi)$ for all $x\in\ft$; we show $\beta\in[\xi,\ft]$. Fix a regular
+\leavevmode\phantomsection\label{n:GPshiftpar}$y\in\ft$ and put $x=y/\varepsilon$. For small $\varepsilon\ne0$ the element $y+\varepsilon\xi$ is regular and
+$\beta\perp\zz(y+\varepsilon\xi)=\ker\ad(y+\varepsilon\xi)$, so $\beta$ lies in the image of the skew map
+\leavevmode\phantomsection\label{n:GPzetafn}$\ad(y+\varepsilon\xi)$, whose rank is constant. The solution $\zeta(\varepsilon)$ of
+$\ad(y+\varepsilon\xi)\zeta=\varepsilon\beta$ orthogonal to $\zz(y+\varepsilon\xi)$ is analytic in $\varepsilon$, and
+\leavevmode\phantomsection\label{n:GPzetaser}$\zeta(0)\in\zz(y)\cap\zz(y)^\perp=0$. Writing $\zeta=\sum_{j\ge1}\varepsilon^j\zeta_j$,
+\begin{equation}\label{eq:shift}
+[y,\zeta_1]=\beta,\qquad [y,\zeta_{j+1}]=-[\xi,\zeta_j]\quad(j\ge1).
+\end{equation}
+\leavevmode\phantomsection\label{n:GPtoruscomp}Since $\ad y$ maps into $\ft^\perp$, the $\ft$-components satisfy $\beta_\ft=0$ and $[\xi,\zeta_j]_\ft=0$ for all $j$.
+The first equation gives $(\zeta_1)_\gamma=\beta_\gamma/\gamma(y)$ for every root $\gamma$.
+
+\emph{First order.} $[\xi,\zeta_1]_\ft=\sum_{\gamma\in\Phi}\xi_\gamma(\zeta_1)_{-\gamma}H_\gamma$, and grouping $\gamma$
+with $-\gamma$,
+\[
+0=\sum_{\gamma\in\Phi^+}\big(\xi_\gamma\beta_{-\gamma}+\xi_{-\gamma}\beta_\gamma\big)\frac{H_\gamma}{\gamma(y)}\qquad
+\text{for all regular }y\in\ft .
+\]
+The terms have simple poles along the distinct hyperplanes $\gamma=0$, so every coefficient vanishes. Put
+\leavevmode\phantomsection\label{n:GPratio}$c_\gamma=\beta_\gamma/\xi_\gamma$; then $c_{-\gamma}=-c_\gamma$ and $(\zeta_1)_\gamma=c_\gamma\xi_\gamma/\gamma(y)$.
+
+\emph{Second order.} By~\eqref{eq:shift}, $(\zeta_2)_{-\gamma}=[\xi,\zeta_1]_{-\gamma}/\gamma(y)$, and
+$0=[\xi,\zeta_2]_\ft=\sum_\gamma\xi_\gamma[\xi,\zeta_1]_{-\gamma}H_\gamma/\gamma(y)$. In $[\xi,\zeta_1]_{-\gamma}$ the
+term from $\xi_0$ is $-\gamma(\xi_0)(\zeta_1)_{-\gamma}$ and the term from the $\ft$-part of $\zeta_1$ is
+$\gamma((\zeta_1)_\ft)\xi_{-\gamma}$; after multiplication by $\xi_\gamma H_\gamma/\gamma(y)$ each of these changes sign
+under $\gamma\mapsto-\gamma$, so they cancel in the sum. The remaining terms come from $[\xi_\alpha E_\alpha,(\zeta_1)_\delta
+E_\delta]$\leavevmode\phantomsection\label{n:GPtripleform} with $\alpha+\delta=-\gamma$. Let $n(\alpha,\delta,\gamma)=\langle[E_\alpha,E_\delta],E_\gamma\rangle$, an
+alternating function of a zero-sum triple of roots, nonzero because $\alpha+\delta$ is a root. Then
+\[
+0=\sum_{\alpha+\delta+\gamma=0}n(\alpha,\delta,\gamma)\,\xi_\alpha\xi_\delta\xi_\gamma\,
+\frac{c_\delta H_\gamma}{\delta(y)\gamma(y)} .
+\]
+\leavevmode\phantomsection\label{n:GPrtau}The three roots of a zero-sum triple are distinct. Fix an unordered triple $\tau=\{a,b,c\}$ with the labels in an order
+\leavevmode\phantomsection\label{n:GPntau}and put $n_\tau=n(a,b,c)$, $\Xi_\tau=\xi_a\xi_b\xi_c$ and $s_\tau=c_a+c_b+c_c$. Summing the six orderings and using
+$H_c=-H_a-H_b$, $c(y)=-a(y)-b(y)$ gives
+\[
+n_\tau\,\Xi_\tau\,s_\tau\,\frac{b(y)H_a-a(y)H_b}{a(y)\,b(y)\,c(y)} ,
+\]
+\leavevmode\phantomsection\label{n:GPmirror}an expression that does not depend on the order of the labels. The triple $-\tau$ gives the same expression with $n_\tau
+\Xi_\tau$ replaced by $n_{-\tau}\Xi_{-\tau}$, where $n_{-\tau}=n(-a,-b,-c)$. With
+\leavevmode\phantomsection\label{n:GPkappa}$\kappa_\tau=n_\tau\Xi_\tau+n_{-\tau}\Xi_{-\tau}$, a nonzero polynomial in the components of $\xi$,
+\leavevmode\phantomsection\label{n:GPabct}\begin{equation}\label{eq:triples}
+\sum_{\{\tau,-\tau\}}\kappa_\tau\,s_\tau\,\frac{b_\tau(y)H_{a_\tau}-a_\tau(y)H_{b_\tau}}{a_\tau(y)\,b_\tau(y)\,c_\tau(y)}=0 .
+\end{equation}
+
+\emph{Residues.} Fix a root $a$ and take the residue of~\eqref{eq:triples} along $a=0$, labelling each triple through
+$\pm a$ as $\{a,b,c\}$. On $\ker a$ we have $c=-b$, and the residue is $-H_a\sum_{\tau\ni a}\kappa_\tau s_\tau/b_\tau$.
+The restrictions of $b_\tau$ to $\ker a$ are proportional exactly when the triples lie in the \leavevmode\phantomsection\label{n:GPsubsys}same rank-two subsystem
+$\Psi\ni a$, and reciprocals of nonproportional linear forms are linearly independent, so for each $\Psi$
+\leavevmode\phantomsection\label{n:GPlambda}\begin{equation}\label{eq:residue}
+\sum_{\tau\ni a,\ \tau\subset\Psi}\kappa_\tau\,s_\tau/\lambda_\tau=0,\qquad b_\tau|_{\ker a}=\lambda_\tau\,\ell_\Psi .
+\end{equation}
+\leavevmode\phantomsection\label{n:GPtypes}The subsystem $\Psi$ is of type $A_1\times A_1$ (no triples), $A_2$, $B_2$ or $G_2$.
+
+$A_2$: the triples are $\pm\{\alpha,\beta,-\alpha-\beta\}$, one pair, so~\eqref{eq:residue} at any root gives $s=0$.
+
+\leavevmode\phantomsection\label{n:GPBtwo}$B_2$, roots $\pm e_1,\pm e_2,\pm e_1\pm e_2$: there are two pairs, $\tau_+=\{e_1,e_2,-e_1-e_2\}$ and
+$\tau_-=\{e_1,-e_2,e_2-e_1\}$. The long root $e_1+e_2$ lies only in $\pm\tau_+$ and $e_1-e_2$ only in $\pm\tau_-$, so
+both sums vanish.
+
+\leavevmode\phantomsection\label{n:GPGtrip}\leavevmode\phantomsection\label{n:GPGtwo}$G_2$, short roots $\pm s_1,\pm s_2,\pm s_3$ with $s_1+s_2+s_3=0$ and long roots $\pm(s_i-s_j)$: the pairs are $\tau_S=
+\{s_1,s_2,s_3\}$, $\tau_L=\{s_1-s_2,s_2-s_3,s_3-s_1\}$ and $\tau_{ij}=\{s_i,-s_j,s_j-s_i\}$ for the three cyclic pairs
+$(i,j)$. The long root $s_i-s_j$ lies in $\pm\tau_L$ and $\pm\tau_{ij}$ only, so~\eqref{eq:residue} gives
+\leavevmode\phantomsection\label{n:GPGkappa}\leavevmode\phantomsection\label{n:GPGcoef}$s_{ij}=\mu_{ij}\,s_L\,\kappa_L/\kappa_{ij}$ with nonzero constants $\mu_{ij}$ depending only on the root system.
+Directly from the definitions, $s_{12}+s_{23}+s_{31}=-s_L$. Hence
+\leavevmode\phantomsection\label{n:GPtscale}$s_L\big(1+\kappa_L\sum\mu_{ij}/\kappa_{ij}\big)=0$. Multiplying the short-root components of $\xi$ by $t$ multiplies
+each $\kappa_{ij}$ by $t^2$ and leaves $\kappa_L$ unchanged, so the bracket is not identically zero, and for $\xi$ off its
+zero set $s_L=0$, then $s_{ij}=0$, and~\eqref{eq:residue} at a short root gives $s_S=0$.
+
+Every relation $\alpha+\beta=\gamma$ among roots lies in a zero-sum triple inside the rank-two subsystem spanned by
+\leavevmode\phantomsection\label{n:GPhshift}$\alpha,\beta$, so $c$ is additive. Define $h\in\ft_\C$ by $\alpha_i(h)=c_{\alpha_i}$; additivity and
+$c_{-\gamma}=-c_\gamma$ give $c_\gamma=\gamma(h)$ for all roots, so $\beta=\sum_\gamma\gamma(h)\xi_\gamma E_\gamma=
+[h,\xi]$. Since $\beta,\xi\in\kk$ and $\ad\xi$ is injective on $\ft_\C$, the imaginary part of $h$ is zero. The open
+set is the complement of the zeros of the $\xi_\alpha$, the $\kappa_\tau$ and the $G_2$ brackets.
+\end{proof}
+
+\begin{corollary}\label{cor:spangroup}
+\leavevmode\phantomsection\label{n:GPpairAB}For Haar-almost every $(A,B)\in K^2$: $A$ is regular, $\{A^j:j\ge0\}$ is dense in $T_A$, $\zz(A)\cap\zz(B)=0$, and
+\[
+\sum_{j\ge0}\zz(BA^j)=\big((\Ad_B-1)\zz(A)\big)^\perp .
+\]
+\end{corollary}
+
+\begin{proof}
+The first two properties hold almost everywhere since the non-generators of a torus form a null set. For $s\in T_A$ and
+$X\in\zz(A)$, if $\zeta\in\zz(sB)$ then $\Ad_B\zeta=\Ad_{s^{-1}}\zeta$ and
+$\langle\zeta,(1-\Ad_{B^{-1}})X\rangle=\langle\zeta,X\rangle-\langle\Ad_{s^{-1}}\zeta,X\rangle=0$, so
+\leavevmode\phantomsection\label{n:GPWshift}$\sum_s\zz(sB)\subset W=((1-\Ad_{B^{-1}})\zz(A))^\perp$, of dimension $\dim\kk-r$ when $\zz(A)\cap\zz(B)=0$. Choose $\xi$
+\leavevmode\phantomsection\label{n:GPprobe}as in \cref{prop:span} and $x_1,\dots,x_n\in\ft$ with $\sum_i\zz(x_i+\xi)=[\xi,\ft]^\perp$ and $x_i+\xi$ regular. For
+small $\varepsilon>0$, $e^{\varepsilon x_i}e^{\varepsilon\xi}=\exp(\varepsilon(x_i+\xi)+O(\varepsilon^2))$ is regular
+and its centralizer is close to $\zz(x_i+\xi)$, so with $s_i=e^{\varepsilon x_i}\in T$ the analytic function on $K$
+\leavevmode\phantomsection\label{n:GPFmin}\[
+F(B)=\text{sum of squares of the }(\dim\kk-r)\text{-minors of }\big[Q(s_1B)\,|\cdots|\,Q(s_nB)\big]
+\]
+(\cref{lem:Q}) is nonzero at $B=e^{\varepsilon\xi}$, hence nonzero for almost every $B$. The same argument with the
+matrix $[Q(A)\,|\,Q(B)]$ shows $\zz(A)\cap\zz(B)=0$ almost everywhere. Writing a regular $A$ as $gA'g^{-1}$ with $A'\in
+T$ and using invariance of Haar measure under $B\mapsto g^{-1}Bg$ and Fubini, for almost every $(A,B)$ the spaces
+$\zz(gs_ig^{-1}B)$ span $W$. Each $gs_ig^{-1}$ is a limit of powers $A^{j_k}$, and $\zz$ is continuous on regular
+elements, so $\sum_j\zz(A^jB)=W$. Applying $\Ad_B$ gives the statement.
+\end{proof}
+
+\subsection{Variations of a pair}
+\leavevmode\phantomsection\label{n:GPwone}\leavevmode\phantomsection\label{n:GPonecoc}For a based loop $c$ with regular holonomy $C$ and $w\in Z^1(\pi;\kk_{\Ad\rho})$, the derivatives of all local class functions
+of $\rho(c)$ along $w$ vanish if and only if $w(c)\perp\zz(C)$, and this condition depends only on the free homotopy
+class of $c$ and the class of $w$ in $E_\rho$. For $c\in\cF$ it says exactly that $dh^c_X(w)=0$ for all $X\in\ft$.
+
+\begin{lemma}\label{lem:pairvar}
+Let $u,v\in\pi$ have holonomies $(A,B)$ with the properties of \cref{cor:spangroup}, and let $w\in Z^1(\pi;\kk_{\Ad\rho})$
+\leavevmode\phantomsection\label{n:GPprimitive}satisfy $w(u)\perp\zz(A)$ and $w(u^jv)\perp\zz(A^jB)$ for all $j\ge0$. Then there is a unique $X\in\kk$ with
+$w(\gamma)=X-\Ad_{\rho(\gamma)}X$ for $\gamma$ in the subgroup generated by $u,v$. If $w(u)=0$ then $X\in\zz(A)$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{n:GPwprime}Since $w(u)\perp\zz(A)$ we have $w(u)=X_0-\Ad_AX_0$ for some $X_0$; put $w'=w-\delta X_0$, so $w'(u)=0$ and the
+hypotheses still hold, coboundaries being tangent to conjugacy classes. The cocycle rule gives
+$w'(u^jv)=\Ad_{A^j}w'(v)$, so $w'(v)\perp\Ad_{A^{-j}}\zz(A^jB)=\zz(BA^j)$ for all $j\ge0$. By \cref{cor:spangroup},
+\leavevmode\phantomsection\label{n:GPXone}$w'(v)=(\Ad_B-1)X_1$ with $X_1\in\zz(A)$, that is $w'=\delta(-X_1)$ on $u$ and on $v$. So $X=X_0-X_1$, and $X_0=0$ when
+$w(u)=0$. Uniqueness holds because $\zz(A)\cap\zz(B)=0$.
+\end{proof}
+
+\subsection{Three tori}
+\begin{lemma}\label{lem:threetori}
+\begin{enumerate}
+\item[(a)] \leavevmode\phantomsection\label{n:GPABC}For Haar-almost every $(A,B,C)\in K^3$ the spaces $\zz(A),\zz(B),\zz(C)$ have dimension $r$ and are
+linearly independent.
+\item[(b)] \leavevmode\phantomsection\label{n:GPxyz}Let $g=2$, $r\ge2$ and $\tau=0$, and let $x,y,z\in\pi$ be based loops meeting only at $*$, any two of which cross once there, with classes independent in
+$H_1(S;\R)$. Then for
+almost every $\rho\in\Hom^s_0$ the same holds for $(\rho(x),\rho(y),\rho(z))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In both cases the condition is the nonvanishing of the analytic function given by the sum of squares of the
+$3r$-minors of $[Q(A)\,|\,Q(B)\,|\,Q(C)]$, and the domain, $K^3$ or $\Hom^s_0$ (\cref{lem:connected}), is connected, so
+one point suffices.
+
+\leavevmode\phantomsection\label{n:GPtori}(a) Take $A=s\in T$ regular, $B=e^{\varepsilon\xi}se^{-\varepsilon\xi}$ and $C=e^{\varepsilon\eta}se^{-\varepsilon\eta}$
+with $\xi=\sum_{\alpha}\xi_\alpha E_\alpha$ and $\eta=\sum_{\alpha\in\Delta}(i\,\xi_\alpha E_\alpha-i\,\xi_{-\alpha}E_{-\alpha})$, the first sum over $\pm\Delta$, all
+\leavevmode\phantomsection\label{n:GPXYZ}$\xi_\alpha\ne0$ and $\xi,\eta\in\kk$. A dependence $X+\Ad_{e^{\varepsilon\xi}}Y+\Ad_{e^{\varepsilon\eta}}Z=0$ with
+$X,Y,Z\in\ft$ has $\ft^\perp$-part $\varepsilon([\xi,Y]+[\eta,Z])+O(\varepsilon^2|(Y,Z)|)$. In the root plane of a
+simple root the two terms are $\alpha(Y)$ and $\alpha(Z)$ times two independent vectors, so $(Y,Z)\mapsto[\xi,Y]+[\eta,Z]$
+is injective, hence $Y=Z=0$ for small $\varepsilon$, and then $X=0$.
+
+(b) A regular neighbourhood of $x\cup y\cup z$ has the cyclic order $x\,y\,z\,x\,y\,z$ of ends at $*$, so it is a torus
+with two boundary circles. Tracing its boundary, after replacing some of the three loops by their inverses the two
+\leavevmode\phantomsection\label{n:GPeuler}boundary circles represent $xyz$ and $zyx$ with opposite orientations. Since $\chi(N)=-2=\chi(S)$, the complement has Euler characteristic zero, so
+it is an annulus or a disk together with a torus with one boundary circle. The second is impossible: each boundary
+circle is a signed sum of the classes of $x,y,z$, which are independent, so neither bounds a disk. Hence the
+complement is an annulus, so
+\leavevmode\phantomsection\label{n:GPstable}$\pi=\langle x,y,z,t\mid xyz\,t=t\,zyx\rangle$ for a suitable $t$, the standard relation of genus two. Inverting loops
+\leavevmode\phantomsection\label{n:GPwitness}changes neither centralizers nor the conclusion. For $A_0,B_0\in K$ the assignment $(x,y,z,t)\mapsto(A_0,B_0,A_0B_0A_0,1)$
+is a representation, and its lift to $\widetilde K$ satisfies the relation, so it lies in $\Hom_0$; it lies in $\Hom^s_0$
+when $\zz(A_0)\cap\zz(B_0)=0$. We choose $A_0,B_0$ so that $\zz(A_0),\zz(B_0),\zz(A_0B_0A_0)$ are independent.
+
+\emph{Type $A_{n-1}$, $n\ge3$.} Here $\kk\cong\mathfrak{su}(n)$ and it suffices to work in $\SU(n)$ and pass to $K$. Let
+\leavevmode\phantomsection\label{n:GPcycle}$A_0=\operatorname{diag}(a_1,\dots,a_n)$ be generic and $B_0$ a scalar multiple of the cyclic shift $e_i\mapsto
+e_{i+1}$. Then $C_0=A_0B_0A_0$ is conjugate to $B_0A_0^2$, whose $n$-th power is scalar with $n$ distinct roots, so
+$B_0$ and $C_0$ are regular and their complexified centralizers are spanned by powers of $B_0$ and of $C_0$. In a relation
+\leavevmode\phantomsection\label{n:GPbands}$X+\sum_ky_kB_0^k+\sum_kz_kC_0^k=0$ with $X$ diagonal, look at the $k$-th cyclic band, $1\le k\le n-1$: the entries of
+\leavevmode\phantomsection\label{n:GPpowers}$B_0^k$ there are equal, while the entry of $C_0^k$ in column $i$, row $i+k$, is a constant times $\prod_j a_j^{m_j}$ with exponent
+vector $e_i+2e_{i+1}+\dots+2e_{i+k-1}+e_{i+k}$ (indices mod $n$), which is not invariant under cyclic shift when $n\ge3$.
+For generic $a$ these entries are not all equal, so $z_k=y_k=0$, and $X$ is scalar, hence zero in $\mathfrak{su}(n)$.
+
+\leavevmode\phantomsection\label{n:GPhigh}\emph{Other types.} Every other irreducible root system has a simple root $\alpha_k$ whose coefficient in the highest root
+\leavevmode\phantomsection\label{n:GPtorpar}$\theta$ is $2$. Let $A_0=a\in T$ and $B_0=e^{\varepsilon\xi}b$ with $b\in T$ regular and $\xi=\sum_{\alpha\in\Phi}
+\xi_\alpha E_\alpha\in\kk$, all $\xi_\alpha\ne0$. \leavevmode\phantomsection\label{n:GPangles}\leavevmode\phantomsection\label{n:GJangles}Write $b^\alpha=e^{2i\tilde\alpha(q)}$, $a^\alpha=e^{i\tilde\alpha(p)}$ and
+\leavevmode\phantomsection\label{n:GPetap}$Q=p+q$. To first order, $\zz(B_0)=\Ad_{e^{\varepsilon\eta}}\ft$ with $\eta_\alpha=\xi_\alpha/(1-b^\alpha)$, and since
+$C_0=e^{\varepsilon\Ad_a\xi}a^2b$, $\zz(C_0)=\Ad_{e^{\varepsilon\eta'}}\ft$ with $\eta'_\alpha=a^\alpha\xi_\alpha/
+(1-a^{2\alpha}b^\alpha)$\leavevmode\phantomsection\label{n:GPhhp}. As in (a), independence for small $\varepsilon$ follows from injectivity of $(h,h')\mapsto
+(\tilde\alpha(h)\eta_\alpha+\tilde\alpha(h')\eta'_\alpha)_\alpha$ on $\ft^2$. Now $1/(1-b^\alpha)=ie^{-i\tilde\alpha(q)}/(2\sin\tilde\alpha(q))$
+and $a^\alpha/(1-a^{2\alpha}b^\alpha)=ie^{-i\tilde\alpha(q)}/(2\sin\tilde\alpha(Q))$, so the condition becomes injectivity of
+\[
+(h,h')\longmapsto\big(\tilde\alpha(h)\sin\tilde\alpha(Q)+\tilde\alpha(h')\sin\tilde\alpha(q)\big)_{\alpha\in\Phi^+},
+\]
+\leavevmode\phantomsection\label{n:GPqstar}an open condition in $(p,q)$. Take the limit $q^*$ with $\tilde\alpha_k(q^*)=\pi/2$ and $\tilde\alpha_i(q^*)=0$ for $i\ne k$, and $p$
+\leavevmode\phantomsection\label{n:GPmk}generic. Then $\sin\tilde\alpha(q^*)=0$ exactly when the coefficient $m_k(\alpha)$ of $\alpha_k$ in $\alpha$ is even, and
+$|\sin\tilde\alpha(q^*)|=1$ otherwise. The roots with $m_k$ even include $\alpha_i$, $i\ne k$, and $\theta$, which span
+$\ft^*$, so $h=0$. The roots with $m_k(\alpha)=1$ include $\alpha_k$ and, for each simple root, a sum of simple roots
+along a path in the Dynkin diagram starting at $\alpha_k$; these span $\ft^*$, so $h'=0$. Injectivity persists for $q$
+near $q^*$ with $b$ and $a^2b$ regular.
+\end{proof}
+
+\begin{lemma}\label{lem:rankone}
+\leavevmode\phantomsection\label{n:GPquat}Let $g=2$, $r=1$, $\tau=0$, and $x,y,z$ as in \cref{lem:threetori}(b). Lift to $\SU(2)$, write $\hat k=k-k^{-1}\in
+\mathfrak{su}(2)\cong\R^3$\leavevmode\phantomsection\label{n:GPrankXYZ}, and let $X,Y,Z$ be the holonomies of the loops after the inversions there. For almost every
+\leavevmode\phantomsection\label{n:GPvec}$\rho\in\Hom^s_0$: $\hat X,\hat Y,\hat Z$ span a plane, $(\hat X\times\hat Y)\cdot(\hat X\times\hat Z)\ne0$, and
+\leavevmode\phantomsection\label{n:GPdet}$\Delta(\rho)=\det(\hat X,\hat Y,\hat Z)$ vanishes identically on $\Hom_0$.
+\end{lemma}
+
+\begin{proof}
+For unit quaternions, $\tr(XYZ)-\tr(ZYX)$ is a nonzero multiple of $\det(\hat X,\hat Y,\hat Z)$, and the relation makes
+$XYZ$ conjugate to $ZYX$, so $\Delta\equiv0$. The remaining conditions are analytic, and at the representation
+$(A_0,B_0,A_0B_0A_0,1)$ with generic $A_0,B_0$ the three axes are distinct lines in a plane, so they hold almost
+everywhere by \cref{lem:connected}.
+\end{proof}
+
+\subsection{The spanning statement}
+\begin{proposition}\label{prop:recover}
+For almost every $\rho\in\Hom^s_\tau$, with $\tau=0$ if $g=2$, the covectors $dh^c_X$, $c\in\cF$, $X\in\ft$, span
+\leavevmode\phantomsection\label{n:GPwclass}$E_\rho^*$; that is, a class $w\in E_\rho$ with $w(c)\perp\zz(\rho(c))$ for every $c\in\cF$ is zero.
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{n:GPbouquet}Use the loops $u_\alpha$, $\alpha\in I$, of \cref{lem:bouquet} and write $A,B,E$ for the holonomies of $u_a,u_b,u_e$.
+The pairs $(u_a,u_b)$, $(u_a,u_e)$, $(u_b,u_e)$ have one-holed torus neighbourhoods, so by \cref{lem:laws}(ii) and
+\cref{cor:spangroup} almost every $\rho$ satisfies the hypotheses of \cref{lem:pairvar} for each of them, and the curves
+$u^jv$ involved lie in $\cF$. Let $w$ be as in the statement. By \cref{lem:pairvar} for $(u_a,u_b)$ we may subtract a
+coboundary and assume $w(u_a)=w(u_b)=0$. For $e\in I\setminus\{a,b\}$, \cref{lem:pairvar} for $(u_a,u_e)$ and
+\leavevmode\phantomsection\label{n:GPXY}$(u_b,u_e)$ gives $w(u_e)=(1-\Ad_E)X=(1-\Ad_E)Y$ with $X\in\zz(A)$ and $Y\in\zz(B)$, so $X-Y\in\zz(E)$.
+
+If $g\ge3$, choose $f$ for $e$ as in \cref{lem:bouquet}; by \cref{lem:laws}(iii) the triple $(A,B,E)$ has an absolutely
+continuous law, so \cref{lem:threetori}(a) gives $X=Y=0$. If $g=2$ and $r\ge2$, the loops $u_a,u_b,u_e$ meet only at $*$, cross pairwise there,
+\leavevmode\phantomsection\label{n:GPscalarx}and have independent classes since $a,b,e\in I$, so \cref{lem:threetori}(b) gives the same. If $g=2$ and $r=1$, write $X=x\hat A$; the variation of $E$ is conjugation by
+$e^{\varepsilon X}$, so $\hat E$ moves by $x[\hat A,\hat E]$, and differentiating $\Delta\equiv0$ along $w$ gives
+$x\,(\hat A\times\hat B)\cdot(\hat A\times\hat E)=0$ up to a nonzero factor, so $x=0$ by \cref{lem:rankone}.
+In all cases $w(u_e)=0$. The $u_\alpha$, $\alpha\in I$, generate $\pi$, so $w=0$ as a cocycle and the original class is
+zero.
+\end{proof}
+
+\section{The shears generate the symplectic algebra}\label{sec:generate}
+
+\begin{lemma}\label{lem:weights}
+\leavevmode\phantomsection\label{n:GPweights}\leavevmode\phantomsection\label{n:GPGram}Let $G$ be the Gram matrix of the simple roots of an irreducible root system. There are $c_1,\dots,c_r>0$ such that
+$C^{1/2}GC^{1/2}$, $C=\operatorname{diag}(c_i)$, has simple spectrum and every eigenvector has nonzero first coordinate.
+\end{lemma}
+
+\begin{proof}
+Induct on $r$; $r=1$ is clear. A connected Dynkin diagram with at least two nodes has a leaf $\alpha_r\ne\alpha_1$, and
+\leavevmode\phantomsection\label{n:GPleaf}the diagram without it is connected; take weights $c'$ for it by induction and add $c_r=\delta$ small. The matrix is
+\leavevmode\phantomsection\label{n:GPcolumn}\leavevmode\phantomsection\label{n:GPblock}$\begin{pmatrix}N'&\delta^{1/2}g\\ \delta^{1/2}g^\T&\delta G_{rr}\end{pmatrix}$ with $g=C'^{1/2}G_{\cdot r}$. Its
+\leavevmode\phantomsection\label{n:GPoldvec}eigenvalues are those of $N'$ up to $O(\delta)$, with eigenvectors $(u',0)+O(\delta^{1/2})$, and one new eigenvalue
+\leavevmode\phantomsection\label{n:GPnewvec}$\delta/(G^{-1})_{rr}+O(\delta^2)$, simple for small $\delta$. The new eigenvector is $(x,1)$ with $x=-\delta^{1/2}
+N'^{-1}g+O(\delta^{3/2})$\leavevmode\phantomsection\label{n:GPnbr}, and $(N'^{-1}g)_1=c_1^{-1/2}(G'^{-1})_{1j}G_{jr}$, where $\alpha_j$ is the neighbour of
+$\alpha_r$. This is nonzero because $G_{jr}<0$ and the inverse Gram matrix of a connected diagram has positive entries,
+the fundamental weights being positive combinations of all simple roots.
+\end{proof}
+
+\begin{lemma}\label{lem:Rsimple}
+\leavevmode\phantomsection\label{n:GPCD}For Haar-almost every $(C,D)\in K^2$, the elements $C$, $D$, $CD$ are regular, the operator \leavevmode\phantomsection\label{n:R}$R=\pi_C\pi_D\pi_C$ on
+$\zz(C)$ has $r$ distinct positive eigenvalues, and the operator \leavevmode\phantomsection\label{n:U}$U=\pi_C\pi_{CD}\pi_C$ on $\zz(C)$ has nonzero
+off-diagonal entries in an orthonormal eigenbasis of $R$.
+\end{lemma}
+
+\begin{proof}
+The set where $C$, $D$, $CD$ are regular is connected (\cref{sec:groups}). On it the condition is the nonvanishing of
+an analytic function. Its factors are the discriminant and the constant term of the characteristic polynomial of $R$
+\leavevmode\phantomsection\label{n:GPdisc}\leavevmode\phantomsection\label{n:GPeigen}divided by $\lambda^{\dim\kk-r}$, and $\Delta^N\prod_{i<j}\tr(P_iUP_jU)$. Here $P_i$ are the spectral projections of
+$R$, and a power of the discriminant $\Delta$ clears the denominators of the Lagrange formula for $P_i$, leaving a
+\leavevmode\phantomsection\label{n:GPpert}polynomial in the entries of $R$, $U$ and $\pi_C$. It suffices to give one point. Take $C=a\in T$ and $D=e^{\tau\xi}be^{-\tau\xi}$ with
+$a,b\in T$ and $\xi=\sum_{\alpha\in\pm\Delta}\xi_\alpha E_\alpha\in\kk$, $|\xi_{\alpha_i}|^2=c_i$ from
+\cref{lem:weights}. Then $\zz(D)=\Ad_{e^{\tau\xi}}\ft$ and, for $Y\in\ft$, the $\ft$-component of $\Ad_{e^{\tau\xi}}Y$
+is $Y+\frac{\tau^2}2[\xi,[\xi,Y]]_\ft+O(\tau^3)=Y+\tau^2\sum_ic_i\alpha_i(Y)H_{\alpha_i}+O(\tau^3)=Y-\tau^2\sum_ic_i
+\tilde\alpha_i(Y)\tilde H_{\alpha_i}+O(\tau^3)$, since $\xi_{-\alpha}\xi_\alpha=|\xi_\alpha|^2$ and $\pm\alpha_i$ contribute
+\leavevmode\phantomsection\label{n:GPBc}equally. So $R=I-2\tau^2B_c+O(\tau^3)$ with the positive semidefinite form $B_c=\sum_ic_i\,\tilde\alpha_i\otimes
+\tilde\alpha_i$\leavevmode\phantomsection\label{n:GPAmat}. By \cref{lem:weights} applied through $B_c=A^\T CA$, $A=(\tilde\alpha_i(\cdot))_i$, the form $B_c$
+\leavevmode\phantomsection\label{n:GPtilt}has simple spectrum and $\tilde\alpha_1(e)\ne0$ for each of its eigenvectors $e$. Next $CD=ab\exp(\tau(\Ad_{b^{-1}}-1)\xi+O(\tau^2))$, so $\zz(CD)=\Ad_{e^{\tau\eta+O(\tau^2)}}\ft$ with
+$\eta_\alpha=f_\alpha\xi_\alpha$, $f_\alpha=(b^{-\alpha}-1)/((ab)^{-\alpha}-1)$, and the $O(\tau^2)$ part of the
+exponent does not affect the $\ft$-component to order $\tau^2$. Hence $U=I-2\tau^2\sum_ic_i|f_{\alpha_i}|^2\tilde\alpha_i
+\otimes\tilde\alpha_i+O(\tau^3)$. Choose $a,b$ with $ab$ regular but $(ab)^{\alpha_1}$ close to $1$, so that $|f_{\alpha_1}|$
+is large and the other $f_{\alpha_i}$ stay bounded. In the eigenbasis of $R$, which tends to that of $B_c$, the
+\leavevmode\phantomsection\label{n:GPeigens}off-diagonal entries of $U$ divided by $-2\tau^2c_1|f_{\alpha_1}|^2$ tend to $\tilde\alpha_1(e_k)\tilde\alpha_1(e_l)+O(|f_{\alpha_1}|
+^{-2})$, nonzero. Fix $a,b$, then let $\tau$ be small.
+\end{proof}
+
+\begin{proposition}\label{prop:generate}
+\leavevmode\phantomsection\label{n:GPsp}For almost every $\rho$, the Lie algebra generated by the $N_c(\rho)$, $c\in\cF$ with $\rho(c)$ regular, is
+$\spl(E_\rho)$.
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{n:GPcurves}\leavevmode\phantomsection\label{n:GPgenalg}Let $\mathfrak g\subset\Sym^2E_\rho^*$ be the generated algebra, read through the quadratic forms $q_c$. Let $c,d\in\cF$
+cross once, with holonomies $(C,D)$ at the crossing. With the base point at the crossing, $c$ and $d$ are based loops
+meeting only at $*$ whose regular neighbourhood is a torus with one boundary circle, so the law of $(C,D)$ is
+absolutely continuous by \cref{lem:laws}(ii) and \cref{lem:Rsimple} applies. Let $e\in\cF$ be the curve with holonomy $CD$.
+
+\leavevmode\phantomsection\label{n:GPsing}Take singular value decompositions so that, in orthonormal bases of $\ft$, $M_{cd}=\operatorname{diag}(p_1,\dots,p_r)$
+\leavevmode\phantomsection\label{n:GPcovec}with $p_1^2>\dots>p_r^2>0$ the eigenvalues of $R$. Write $x_i,y_i$ for the corresponding combinations of the $dh^c$ and
+\leavevmode\phantomsection\label{n:GPbracket}$dh^d$; then $\{x_i,y_j\}=\pm p_i\delta_{ij}$, $\{x_i,x_j\}=\{y_i,y_j\}=0$, $q_c=\frac12\sum x_i^2$ and
+\leavevmode\phantomsection\label{n:GPvand}$q_d=\frac12\sum y_i^2$. The map $\sum_if_ix_i^2\mapsto\{\{\sum_if_ix_i^2,q_d\},q_c\}$ multiplies $f_i$ by a fixed
+nonzero multiple of $p_i^2$; iterating from $2q_c$ and inverting a Vandermonde matrix gives each $x_i^2\in\mathfrak g$.
+\leavevmode\phantomsection\label{n:GPproduct}With $n_k$ the $dh^e$ and $Q=M_{ce}$ in the same basis, $\{x_j^2,\{x_i^2,q_e\}\}=\pm4(QQ^\T)_{ij}x_ix_j$, and $QQ^\T$ is
+$U$ in the eigenbasis of $R$, so $x_ix_j\in\mathfrak g$ for $i\ne j$. Thus $\Sym^2\Lambda_c\subset\mathfrak g$, and
+$\dim\Lambda_c=r$.
+
+\leavevmode\phantomsection\label{n:GPv}\leavevmode\phantomsection\label{n:GPWmax}Let $W\subset E_\rho^*$ be a maximal subspace with $\Sym^2W\subset\mathfrak g$. If $v^2\in\mathfrak g$ and
+$\{v,W\}\ne0$, pick $y_0\in W$ with $\{y_0,v\}=1$; then $\{xy_0,v^2\}=\pm2vx$ for $x\in W$ with $\{x,v\}=0$ and
+\leavevmode\phantomsection\label{n:GPvW}$\{y_0^2,v^2\}=\pm4vy_0$, so $vW\subset\mathfrak g$ and $\Sym^2(W+\R v)\subset\mathfrak g$, whence $v\in W$. Start from
+$W\supset\Lambda_a$. Each curve used in \cref{prop:recover} is joined to $u_a$ by a chain of curves crossing once:
+$u_b$ and $u_e$ cross $u_a$, and $T_{u}^{j}(u_e)$ crosses $u$. For a crossing pair the matrix $M$ is nonsingular, so no
+nonzero vector of $\Lambda_d$ is $\omega$-orthogonal to $\Lambda_c$; hence $\Lambda_d\subset W$ along every chain. By
+\cref{prop:recover} these $\Lambda_c$ span $E_\rho^*$, so $\mathfrak g=\Sym^2E_\rho^*=\spl(E_\rho)$.
+\end{proof}
+
+\section{Hodge metrics and flat projectors}\label{sec:hodge}
+At a marked point with character $\rho$ let \leavevmode\phantomsection\label{n:GRhodgelocal}$\mathbb L=\kk_{\Ad\rho}$ be the flat orthogonal bundle with fibre $\kk$.
+Since $\zz(\rho)=0$ it has no parallel sections. Equip $E_\rho=H^1(S;\mathbb L)$ with the energy metric
+\leavevmode\phantomsection\label{n:Hodge}$\mathbf H$ of harmonic representatives for the flat metric of the translation surface. Over a marked disk
+the bundle $E$ is trivialized by flat transport and only the metric varies.
+
+\subsection{Smoothness and the speed bound}
+\begin{lemma}\label{lem:smooth}
+In flat frames, $\mathbf H$ is a smooth function of period and character coordinates, with bounds on each derivative
+uniform on compact subsets of charts. For $t\in\R$ and $x\in\cX$, $\|A_E(a_t,x)\|\le e^{|t|}$, with strict inequality
+for every nonzero class when $t\ne0$. All Lyapunov exponents of $A_E$ lie in $(-1,1)$, and \leavevmode\phantomsection\label{n:GRhodgedegree}transport on a tensor
+construction of total degree at most $k$, counting dual factors, has norm at most $e^{k|t|}$ along $a_t$.
+\end{lemma}
+
+\begin{proof}
+Represent relative periods by closed forms vanishing near the zeros; small changes of the two closed forms defining
+the translation structure still give a coframe away from the zeros and agree with the initial forms near them, so
+compatible surface metrics can be chosen smoothly in the period coordinates. For the character, take a finite good
+cover of $S$; the transition functions in parallel frames are word evaluations, smooth in $\rho$, and a partition of
+unity whose squares sum to one embeds the nearby bundles in a fixed trivial bundle with smoothly varying orthogonal
+projections. The \v{C}ech complexes of parallel sections have constant rank, so smooth local bases of cocycles modulo
+coboundaries give smooth families of closed representatives \leavevmode\phantomsection\label{n:GRhodgeclosed}$\beta$, with harmonic representatives
+\leavevmode\phantomsection\label{n:GRhodgeconnection}$\beta-\nabla(\nabla^*\nabla)^{-1}\nabla^*\beta$. \leavevmode\phantomsection\label{n:GRhodgelaplacian}The operator $\nabla^*\nabla$ is invertible from Sobolev order two
+to order zero by ellipticity and the absence of parallel sections, and its inverse depends smoothly on the parameters.
+
+For $t>0$ and a harmonic representative \leavevmode\phantomsection\label{n:GRhodgeform}$\alpha=f\,du+h\,dv$ in translation coordinates $u+iv$, the same form is
+admissible on the surface $a_t\cdot x$. At a zero the real linear deformation lifts through the power map to a map that
+is bi-Lipschitz in root coordinates, so the transported primitives keep their Sobolev regularity. Conformal invariance
+of the energy of one-forms gives
+\[
+\|A_E(a_t,x)[\alpha]\|^2\le\int_S\big(e^{-2t}|f|^2+e^{2t}|h|^2\big)\,du\,dv\le e^{2t}\|[\alpha]\|^2 .
+\]
+Equality for a nonzero class forces $f=0$; closedness and coclosedness then make $h$ locally parallel, giving a
+nonzero parallel section of $\mathbb L$ off the zeros, which extends across them, a contradiction. The bound for
+$t<0$ follows by rotation. Hence $\|A_E(a_{\pm1},x)\|<e$ everywhere; the logarithm of this norm lies in $[-1,1]$ and its
+conditional expectation on the invariant $\sigma$-algebra of time one is almost surely below $1$, so by
+submultiplicativity and Birkhoff's theorem every exponent is below $1$, and by symmetry above $-1$.
+\end{proof}
+
+\subsection{Harmonicity along Teichm\"uller disks}
+Complexify and split \leavevmode\phantomsection\label{n:GRhodgecomplex}$E_\C=E^+\oplus E^-$ into harmonic forms of types $(1,0)$ and $(0,1)$ at the center of the disk.
+In a Hodge orthonormal basis adapted to this splitting the flat Hermitian form $i\int_S\alpha\wedge\bar\beta$ has
+matrix \leavevmode\phantomsection\label{n:GRhodgesignature}$J=\operatorname{diag}(I,-I)$, and at every point of the disk the Hodge metric is this form with its sign
+reversed on the negative type. Parametrize the disk by \leavevmode\phantomsection\label{n:GRhodgecoordinates}$w\mapsto w+z\bar w$, $|z|<1$. The new positive space is the
+graph of a map \leavevmode\phantomsection\label{n:GRhodgegraph}$Z(z):E^+\to E^-$.
+
+\begin{lemma}\label{lem:harm}
+$Z$ is holomorphic and $Z(0)=0$. In every fixed flat frame the real metric $\mathbf H(z)$, \leavevmode\phantomsection\label{n:GRhodgediskcoords}$z=u+iv$, satisfies
+\begin{equation}\label{eq:harm}
+\partial_u(\mathbf H^{-1}\mathbf H_u)+\partial_v(\mathbf H^{-1}\mathbf H_v)=0,
+\end{equation}
+and so does the induced metric on any tensor construction on $E$.
+\end{lemma}
+
+\begin{proof}
+On square-integrable forms let \leavevmode\phantomsection\label{n:GRhodgemultiplier}$M(f\,dw)=f\,d\bar w$. Write a form of negative type as \leavevmode\phantomsection\label{n:GRhodgesplit}$b+\bar\partial s$ with $b\in
+E^-$ and $s$ a section of Sobolev class $W^{1,2}$, and put \leavevmode\phantomsection\label{n:GRhodgecontraction}$U(b+\bar\partial s)=\partial s$; since $\|\partial s\|=
+\|\bar\partial s\|$ by Stokes' formula and flat unitarity, $U$ is a contraction. For \leavevmode\phantomsection\label{n:GRhodgepositive}$a\in E^+$ put $\alpha=(I-zUM)^{-1}a$
+and $zM\alpha=b+\bar\partial s$. Then $\alpha+zM\alpha=a+b+\nabla s$ is closed and of type $(1,0)$ in the new coordinate,
+its local primitives are weakly holomorphic there, including at the zeros, hence holomorphic, and its class is $a+b$.
+So $Z(z)a=b$ depends holomorphically on $z$. The positive projection along the negative space is
+\leavevmode\phantomsection\label{n:GRhodgeadjoint}$\binom{I}{Z}(I-Z^*Z)^{-1}(I\;\;-Z^*)$, and multiplying twice this projection minus the identity by $J$ gives
+\[
+\mathbf H(z)=\begin{pmatrix}I+2Z^*Z&-2Z^*\\-2Z&I+2ZZ^*\end{pmatrix}+O(|z|^3).
+\]
+At $z=0$ this gives \leavevmode\phantomsection\label{n:GRhodgedisklap}$\Delta\mathbf H=\mathbf H_u^2+\mathbf H_v^2$, which is~\eqref{eq:harm} at the center. Recentering is
+a holomorphic change of the parameter, and~\eqref{eq:harm} is conformally invariant and invariant under constant changes
+of frame, so it holds everywhere. On a tensor construction the logarithmic derivative of the induced metric is the
+derived action of $\mathbf H^{-1}d\mathbf H$ in a frame orthonormal at the point, so~\eqref{eq:harm} passes to it.
+\end{proof}
+
+Equation~\eqref{eq:harm} is the harmonic map equation for $z\mapsto\mathbf H(z)$ into the symmetric space of positive
+forms, and its use follows Filip~\cite[Theorem~1.1]{Filip} for the Kontsevich--Zorich cocycle.
+
+\begin{proposition}\label{prop:flat}
+Let \leavevmode\phantomsection\label{n:GRhodgetensor}$V$ be a tensor construction on $E$ with transport $A_V$, and let \leavevmode\phantomsection\label{n:GRhodgeequivariant}$W_x\subset V_x$ be a measurable $G$-equivariant
+field of subspaces. At almost every $x$ the flat continuations of $W_x$ and of its orthogonal complement at $x$ remain
+orthogonal on the whole Teichm\"uller disk of $x$. Consequently the orthogonal projectors satisfy
+$P_{g_0x}=A_V(g_0,x)P_xA_V(g_0,x)^{-1}$ for each $g_0\in G$ and almost every $x$.
+\end{proposition}
+
+\begin{proof}
+Restrict to an invariant set on which \leavevmode\phantomsection\label{n:GRhodgeline}$\dim W_x=\ell>0$. Let $b$ be a unit vector of the line $\Lambda^\ell W_x$ at the
+center, \leavevmode\phantomsection\label{n:GRhodgedetmetric}$D(z)$ the induced metric on $\Lambda^\ell V$ in a flat frame, and \leavevmode\phantomsection\label{n:GRhodgelogmetric}$F_x(z)=\log(b^\T D(z)b)$. By~\eqref{eq:harm},
+in a constant frame orthonormal at the point of evaluation,
+\[
+\Delta F_x=\sum_{j=u,v}\Big(\frac{\|D_jb\|^2}{\|b\|^2}-\frac{\langle D_jb,b\rangle^2}{\|b\|^4}\Big)\ge0 .
+\]
+The mean of $F_x$ over the circle of radius $\tanh t$ is twice the average of the logarithm of the change of norm on the line
+$\Lambda^\ell W$ under \leavevmode\phantomsection\label{n:GRhodgerotations}$k_1a_tk_2$ with independent Haar rotations, since a right rotation by $\theta$ moves the
+parameter to $e^{-2i\theta}\tanh t$ and a left rotation changes no norm. This law is invariant under inversion, and for
+each fixed group element the integral over $x$ of the logarithmic change equals minus that for its inverse, by
+equivariance and invariance of $\mu$; \cref{lem:smooth} justifies Fubini. So the circle means vanish almost surely
+along a sequence of radii tending to one, and the mean value property of subharmonic functions gives $\Delta F_x=0$.
+Equality in the displayed inequality says that $D^{-1}D_j$ preserves the line $\Lambda^\ell W_x$, that is, the
+logarithmic derivative of the metric on $V$ preserves $W_x$. Along a path from the center, \leavevmode\phantomsection\label{n:GRhodgecomparison}$B=\mathbf H_V(0)^{-1}
+\mathbf H_V(z)$ solves $B'=B\,(\mathbf H_V^{-1}\mathbf H_V')$ with $B(0)=I$, so $B$ preserves $W_x$; being self-adjoint
+at the center it preserves the orthogonal complement too.
+\end{proof}
+
+\section{Polynomial dependence on periods}\label{sec:poly}
+Let \leavevmode\phantomsection\label{n:Lrel}$\mathsf L=H^1(S,\Sigma;\R)$ and let $\Omega$ be the pullback to $\mathsf L$ of the intersection form. A
+marked unit-area chart has coordinates \leavevmode\phantomsection\label{n:GRpolyperiods}$(x,y)\in\mathsf L^2$ with $\Omega(x,y)=1$, the real and imaginary parts of the
+periods, and we keep the character fixed when moving in the base. For a base monodromy \leavevmode\phantomsection\label{n:GRpolyloop}$\gamma$ let \leavevmode\phantomsection\label{n:Mgamma}$M_\gamma$
+be its action on $\mathsf L$ and $B_\gamma(\rho)$ its transport on $V$.
+
+\begin{proposition}\label{prop:poly}
+Let \leavevmode\phantomsection\label{n:GRpolyprojector}$P$ be the projector of \cref{prop:flat}. In a marking there are \leavevmode\phantomsection\label{n:GRpolydegree}an integer $d$ and a measurable family of
+\leavevmode\phantomsection\label{n:GRpolyend}$\End(V_\rho)$-valued polynomials \leavevmode\phantomsection\label{n:Frho}$F_\rho$ on $\mathsf L^2$, homogeneous of degree $d$ in each variable, whose
+restriction to area one equals $P$ almost everywhere, and for every base monodromy $\gamma$ and almost every $\rho$
+\[
+F_{\gamma\rho}(M_\gamma x,M_\gamma y)=B_\gamma(\rho)F_\rho(x,y)B_\gamma(\rho)^{-1}
+\]
+as polynomials.
+\end{proposition}
+
+This is the analogue for the fibre cocycle of Filip's polynomial dependence of invariant subbundles of the
+Kontsevich--Zorich cocycle~\cite[Theorem~1.4]{Filip}. The proof uses the stable and unstable plaques of the base, where
+transport is constant.
+
+\begin{proof}
+\emph{Contraction on plaques.}
+A \leavevmode\phantomsection\label{n:GRpolyplaque}stable plaque fixes the real periods $x$ and varies $y$ subject
+to $\Omega(x,y)=1$. Under forward flow a tangent vector \leavevmode\phantomsection\label{n:GRpolyplaqdir}$(0,v)$
+has \leavevmode\phantomsection\label{n:GRpolyagynorm}Avila--Gou\"ezel--Yoccoz norm~\cite{AGY}
+\[
+ \sup_{\gamma}\frac{|v(\gamma)|}
+ {(e^{4t}x(\gamma)^2+y(\gamma)^2)^{1/2}},
+\]
+where \leavevmode\phantomsection\label{n:GRpolysaddle}$\gamma$ runs over the saddle connections of the initial surface.
+Indeed affine transport bijects the saddle connections, and the
+imaginary period and the tangent variation both acquire the factor
+$e^{-t}$. In particular this norm is nonincreasing.
+
+Fix a point \leavevmode\phantomsection\label{n:GRpolyrecurrent}$z$ recurrent for the time-one map. On absolute cohomology
+the norm of $e^{-1}$ times unit-time flat transport, restricted to
+$\Omega(x,v)=0$, is strictly below one for the Hodge metrics. The
+energy argument of \cref{lem:smooth} for scalar forms gives equality
+only on the line of $y$, which the area constraint excludes. By
+continuity and finite dimensionality the contraction factor is uniformly
+below one near $z$ and at most one elsewhere. Thus the absolute
+component tends to zero along the orbit. Let \leavevmode\phantomsection\label{n:GRpolylimitnorm}$b$ be the limit of
+the nonincreasing tangent norms. Along a subsequence of returns to $z$
+the transported tangent vectors converge in a local frame to a vector
+$v_0$ of norm $b$ in the relative kernel. By continuity, for every
+fixed integer $n\ge0$ its time-$n$ image also has norm $b$, since
+the original norms at the return times plus $n$ have this limit.
+The \leavevmode\phantomsection\label{n:GRpolykernel}relative kernel consists of functions on the zeros modulo
+constants. Its \leavevmode\phantomsection\label{n:GRpolyoscillation}oscillation norm is multiplied by $e^{-n}$, as
+permuting the zeros preserves oscillation. At returns to $z$ the
+oscillation norm and the tangent norm are uniformly equivalent on
+this kernel. Applying this to $v_0$ gives $b=0$.
+
+Convergence on a basis gives convergence of the operator norm at
+each such point. Hence some fixed positive integer time \leavevmode\phantomsection\label{n:GRpolyblock}$N$ contracts
+by at least a factor of two on a set of positive base measure.
+Time one is ergodic by the Mautner property and base ergodicity
+of Masur and Veech~\cite{Masur,Veech}. Almost every orbit visits
+that set with positive frequency. Taking the first visit after each
+selected block of length $N$ retains at least a fraction $1/N$ of
+the visits up to a bounded end error. The remaining steps do not
+increase the norm. This gives \leavevmode\phantomsection\label{n:GRpolydecay}$O_z(e^{-cj})$ for a fixed $c>0$
+at positive integer times $j$. Reversing time gives the corresponding
+unstable estimate, decreasing $c$ if necessary.
+
+\emph{A smooth representative on a plaque.}
+In a relatively compact period box the conditional measure along the
+plaques is equivalent to Lebesgue measure and the character coordinate
+is unchanged. For almost every pair of endpoints on almost every
+plaque, almost every point of the intervening affine segment is
+typical for contraction. This follows by Fubini since each fixed
+interior interpolation of the two endpoints has absolutely continuous
+distribution. The length of the transported segment tends to zero by
+dominated convergence, using the initial tangent norm as majorant.
+
+Choose compact continuity sets of the measurable projector $P$ in
+the total space with summable measures of the complements. By Birkhoff,
+for almost every point the upper frequencies of visits to these
+complements tend to zero, since the sum of their conditional
+expectations is integrable. Consequently almost every pair as above
+visits one common compact set at infinitely many common times.
+On a subsequence both base endpoints are in a single smaller chart
+and the whole short connecting segment is in the larger chart.
+This follows by the uniform local comparison of the tangent norm
+and coordinate norms near a compact set. Flatness on the rectangle
+swept out by the segment identifies both final character coordinates
+and both transports in this chart. Thus continuity on the compact
+set makes the final projectors approach each other. Equivariance at
+integer times and \leavevmode\phantomsection\label{n:GRpolysegend}conjugacy invariance give
+\[
+ \tr\big((P(z)-P(z'))^2\big)=0 .
+\]
+
+Let \leavevmode\phantomsection\label{n:POLYaffine}$P_0+D$ be the affine hull of the essential range
+on a plaque, with $P_0$ chosen in that range. The last identity
+holds on its support by continuity in the two matrices, so polarization
+gives $\tr(AB)=0$ for $A,B\in D$. For the \leavevmode\phantomsection\label{n:GRpolyhilbert}Hilbert--Schmidt norm
+of any inner product $\mathbf H$ \leavevmode\phantomsection\label{n:GRpolyskew}this gives
+\[
+ \|R_{\mathbf H}(A)\|^2=\tfrac12\|A\|^2,\qquad
+ R_{\mathbf H}(A)=(A-A^{*_{\mathbf H}})/2,\qquad A\in D.
+\]
+Consequently there is at most one self-adjoint element of $P_0+D$.
+Compute it by minimizing $\|R_{\mathbf H}(P_0+A)\|^2$ over $A\in D$.
+The residual vanishes almost everywhere, hence everywhere on the
+plaque by continuity. The resulting smooth representative agrees with
+$P$ almost everywhere. Its derivatives of each fixed order are uniformly
+bounded on smaller compact boxes. Indeed $P_0$ is bounded by equivalence
+of the chart metrics and orthogonality of the projectors. In a fixed
+Euclidean orthonormal basis of $D$ the least squares normal matrix is
+uniformly positive by the displayed identity and equivalence of norms.
+Differentiate its inverse, using \cref{lem:smooth}. The bounds are
+independent of the chosen subspace and basis.
+
+\emph{Polynomiality.}
+If \leavevmode\phantomsection\label{n:GRpolydegreebound}$k$ bounds the tensor degree, choose $d$ with $dc>2k$. For each
+integer return $j$ to a fixed smaller box the local map on the plaque
+is affine and transport is constant in flat frames. Equivariance holds
+for the smooth representatives on the local plaque by continuity
+from a full measure subset. Here one can intersect the conull sets
+for all integer times and a countable collection of source and target
+charts, using absolute continuity on the plaques. Differentiating
+$d$ times and pulling back gives a bound
+\leavevmode\phantomsection\label{n:GRpolypointbound}$C_z e^{2kj}e^{-dcj}$ for the $d$th derivative. Indeed conjugation
+costs at most $e^{2kj}$ in Hodge norms and each of the $d$ arguments
+contracts at rate $c$. Endpoint norm comparisons are bounded on the
+return box. Recurrence gives vanishing at almost every point, hence
+everywhere on almost every plaque. The representative is polynomial
+of degree less than $d$ on each such plaque. The unstable argument
+is identical with time reversed.
+
+\emph{Gluing.}
+In a small product box around an area-one point put \leavevmode\phantomsection\label{n:GRpolyarea}$s=\Omega(x,y)>0$.
+The change of variables $(x,y)\mapsto ((x,y/s),s)$ identifies the
+Lebesgue class with the product of the area-one measure class and
+Lebesgue measure in $s$. For fixed $s$, flow by $-\log s$ takes
+$(x,y/s)$ to $(x/s,y)$ with trivial transport in the marking.
+Fubini therefore gives
+\[
+ s^dP_\rho(x,y/s)=s^dP_\rho(x/s,y)
+\]
+almost everywhere. The left hand side is homogeneous polynomial
+of degree $d$ in $y$ for almost every $x$, and the right hand side
+has the analogous property in $x$. The two finite-rank projections
+in the separate variables commute on the product box and fix this
+bounded function. Their composition gives a single bihomogeneous
+polynomial, measurable in $\rho$. Its restriction gives the desired
+representative almost everywhere on area one by the same change of
+variables and homogeneity. The local polynomials agree on open cones
+over overlaps because equality almost everywhere there is polynomial
+identity. Continue in the transported marking through a countable
+atlas on the universal cover of $\mathcal C$. Changing the marking
+around a loop now gives the asserted transformation law.
+\end{proof}
+
+\section{Invariance under the full symplectic group}\label{sec:inv}
+\begin{proposition}\label{prop:inv}
+Every measurable $G$-equivariant field of subspaces of a tensor construction on $E$ is invariant under $\Sp(E_\rho)$ at
+almost every point.
+\end{proposition}
+
+\begin{proof}
+Let \leavevmode\phantomsection\label{n:GRinvpolyspace}$F_\rho\in\mathcal P\otimes\End(V_\rho)$, $\mathcal P=\Sym^d\mathsf L^*\otimes\Sym^d\mathsf L^*$, be the polynomial
+of \cref{prop:poly}, with the \leavevmode\phantomsection\label{n:GRinvactions}period action by precomposition and the vertical one by conjugation. Let $c\in\cF$ and let
+$\gamma$ be a loop in $\mathcal C$ whose monodromy is \leavevmode\phantomsection\label{n:GRinvtwistpower}$T_c^h$, $h\ne0$ (\cref{def:family}). It fixes the zeros, acts
+trivially on \leavevmode\phantomsection\label{n:GRinvrelker}$K_0=\ker(\mathsf L\to H^1(S;\R))$ and by a transvection power on $\mathsf L/K_0$, so $M_\gamma$ is
+unipotent; let \leavevmode\phantomsection\label{n:GRinvlogmono}$J_c=\log M_\gamma$.
+
+For almost every $\rho$ there are integers $j\to\infty$ with $\gamma^j\rho\to\rho$, $jh\theta_c(\rho)\to0$ modulo the
+kernel \leavevmode\phantomsection\label{n:GRinvtorus}$\Lambda$ of $\exp:\ft\to T$, and $F_{\gamma^j\rho}\to F_\rho$ in a local frame. This is Poincar\'e recurrence for
+the map \leavevmode\phantomsection\label{n:GRinvtoruscoord}$(\rho,s)\mapsto(\gamma\rho,s+h\theta_c(\rho))$ on the frame cover of $Y_c$ times the torus $\ft/\Lambda$, which
+preserves $\eta$ times Haar measure, applied to a countable Lusin exhaustion of $\rho\mapsto F_\rho$. By~\eqref{eq:twist}
+the transport of $\gamma^j$ is $D\Phi_{c,s}|_{s=jh\theta_c}\exp(jhN_c(\rho))$, and the first factor tends to the
+identity because $\Phi_{c,s}$ is the identity for $s\in\Lambda$. Hence
+$\big(\exp(jJ_c),\exp(jhN_c(\rho))\big)\cdot F_\rho\to F_\rho$. The left side is a polynomial in $j$ with values in a
+fixed finite-dimensional space, so it is constant, and \leavevmode\phantomsection\label{n:GRinvpair}$(J_c,hN_c(\rho))$ lies in the infinitesimal stabilizer of
+$F_\rho$, simultaneously for the countably many $c\in\cF$ at almost every $\rho$.
+
+Let \leavevmode\phantomsection\label{n:GRinvjoint}$\mathfrak j$ be the Lie algebra generated by these pairs, inside $\mathfrak p\oplus\spl(E_\rho)$, where
+\leavevmode\phantomsection\label{n:GRinvperiodalgebra}$\mathfrak p$ is the algebra of endomorphisms of $\mathsf L$ killing $K_0$ and acting symplectically on $\mathsf
+L/K_0\cong H^1(S;\R)$. By \cref{prop:generate} the projection of $\mathfrak j$ to $\spl(E_\rho)$ is onto, so
+$\mathfrak j\cap(0\oplus\spl(E_\rho))$ is an ideal of the simple algebra $\spl(E_\rho)$. If it were zero, $\mathfrak j$
+would be the graph of a homomorphism from a subalgebra \leavevmode\phantomsection\label{n:GRinvgraphalg}$\mathfrak d$ of $\mathfrak p$ onto $\spl(E_\rho)$. The
+intersection \leavevmode\phantomsection\label{n:GRinvabelian}$\mathfrak d\cap\operatorname{Hom}(\mathsf L/K_0,K_0)$ is an abelian ideal of $\mathfrak d$, so its image is
+an abelian ideal of the simple algebra $\spl(E_\rho)$ and vanishes. The homomorphism therefore factors through the
+image of $\mathfrak d$ in \leavevmode\phantomsection\label{n:GRinvabsolute}$\spl(2g,\R)$. This is impossible by dimension, since $m=(g-1)\dim K\ge3(g-1)>g$. Hence $0\oplus
+\spl(E_\rho)\subset\mathfrak j$, the connected group $\Sp(E_\rho)$ fixes every coefficient of $F_\rho$, and so it
+commutes with $P$ at almost every point.
+\end{proof}
+
+\section{Strict gaps}\label{sec:gaps}
+The passage from invariance to simplicity follows the boundary approach of Bader and Furman~\cite{BF}, adapted to a
+cocycle over the flat bundle $\cX$. In this section \leavevmode\phantomsection\label{n:GRgapsbase}$x$ denotes a point of $\cX$.
+
+\begin{proposition}\label{prop:gap}
+Assume the conclusion of \cref{prop:inv}. Let \leavevmode\phantomsection\label{n:GRgapsmodule}$V$ be a real $\Sp$-submodule of a tensor construction on $E$ with
+$\dim V>1$, such that $V^*$ is irreducible and some symplectic element acts on $V^*$ \leavevmode\phantomsection\label{n:GRgapsprox}proximally, with a simple real
+eigenvalue strictly dominating the others in modulus. Then the top Lyapunov exponent of the cocycle on $V$ is simple
+almost everywhere.
+\end{proposition}
+
+\begin{proof}
+Write \leavevmode\phantomsection\label{n:GAPtransport}$A(g,x):V_x\to V_{gx}$ for transport and
+$A^\vee(g,x)=(A(g,x)^{-1})^\T$ for transport on the dual.
+Their logarithmic norms are bounded on compact sets of $g$ by \cref{lem:smooth}.
+All assertions for a fixed group element are understood modulo null sets in $x$.
+The null set may depend on the element.
+
+\emph{Boundary measures.}
+By Mautner's argument every $a_1$-invariant event is $G$-invariant modulo null sets.
+Indeed its indicator is fixed by both contracted unipotent subgroups, which generate $G$.
+There is no invariant event of positive measure carrying an equivariant finite nonempty
+family of proper nonzero subspaces of a fixed dimension in $V$ or in $V^*$.
+After fixing the cardinality, the product of the corresponding \leavevmode\phantomsection\label{n:GRgapsplucker}Pl\"ucker lines
+in the symmetric algebra of the exterior power gives an equivariant line in a
+tensor construction, extended by the zero space off the event.
+By \cref{prop:inv} it is fixed as a line by $\Sp(E_x)$.
+Unique factorization makes this group permute the factors. Connectedness
+then makes each subspace invariant, contrary to irreducibility.
+
+Let \leavevmode\phantomsection\label{n:GAPpoles}$P^+,P^-$ stabilize $p=[1:0],q=[0:1]$ in $\mathbb P^1$,
+respectively. Their amenability gives equivariant probability fields
+\leavevmode\phantomsection\label{n:GAPnu}$\nu_x$ on \leavevmode\phantomsection\label{n:GRgapsproj}$\mathbb P(V_x)$ for $P^+$ and $\nu^-_x$ on
+$\mathbb P(V_x^*)$ for $P^-$.
+Here one may apply the fixed point property to probability kernels over $\mu$.
+In measurable orthonormal frames these form a weak-star compact convex set
+in the dual of $L^1(\mu,C(\mathbb P^{\dim V-1}))$ by positivity and normalization.
+Transport acts affinely and continuously. For example, on the predual this
+follows first for continuous test functions supported over a compact set in a
+bundle chart by dominated convergence, and then by density and isometry.
+Rotations taking $p$ or $q$ to \leavevmode\phantomsection\label{n:GRgapsdir}$s$ transport the fields to
+\leavevmode\phantomsection\label{n:GRgapsrotlaw}$\nu_{x,s}$ and $\nu^-_{x,s}$, respectively. The stabilizer property gives,
+for each fixed \leavevmode\phantomsection\label{n:GRgapsimage}$g,s$,
+\[
+ A(g,x)_*\nu_{x,s}=\nu_{gx,gs},\qquad
+ A^\vee(g,x)_*\nu^-_{x,s}=\nu^-_{gx,gs}.
+\]
+The formulas follow by choosing a measurable section of the rotation group
+and comparing the two transports. Use jointly measurable representatives.
+Write \leavevmode\phantomsection\label{n:GAPbeta}$\beta_x,\beta^-_x$ for the averages over $s$ with respect
+to the rotation-invariant probability $\sigma$.
+
+Each average is \leavevmode\phantomsection\label{n:GRgapsproper}\emph{proper}, meaning that it gives zero mass to every
+proper projective subspace. To see this for $\beta$, choose a probability
+\leavevmode\phantomsection\label{n:GRgapsgroupdist}$\rho_0$ on $G$ equivalent to Haar measure and bi-invariant under rotations.
+Since $\int g_*\sigma\,d\rho_0(g)=\sigma$, equivariance gives
+\[
+ \beta_x=\int A(g,g^{-1}x)_*\beta_{g^{-1}x}\,d\rho_0(g).
+\]
+For each $k<\dim V$ maximize the mass of a projectivized $k$-plane.
+The maximum \leavevmode\phantomsection\label{n:GRgapsmaxmass}$m_k(x)$ is measurable and attained since mass is upper
+semicontinuous jointly in a probability and a plane on the compact
+Grassmannian. The displayed equation gives
+$m_k(x)\le\int m_k(g^{-1}x)\,d\rho_0(g)$, with equality almost everywhere
+by integration. In fact $m_k(g^{-1}x)=m_k(x)$ for almost all $(x,g)$,
+by equality in the integrated square inequality.
+On an event where $k$ is least with $m_k>0$, distinct maximizing planes meet
+in sets of measure zero, so the family is finite. It is measurable by its
+Borel graph with finite sections. Each maximizing plane pulls back to a
+maximizer for almost every $g$ by equality in the mass bound. The resulting
+inclusion of families is equality since for each fixed good group element the two cardinalities
+have the same distribution. These assertions for Haar-almost every $g$ extend modulo
+null sets to each fixed $g$ by writing it as a product of two good elements.
+The invariant events of fixed positive cardinality were excluded above.
+The dual argument is identical.
+
+\emph{Opposite limits.}
+For \leavevmode\phantomsection\label{n:GAPopp}$y_j=a_{-j}x$ and $T_j=A(a_j,y_j)$ we have weak convergence
+at almost every fixed endpoint,
+\[
+ (T_j)_*\beta_{y_j}\longrightarrow\nu_x,\qquad
+ A^\vee(a_{-j},a_j y)_*\beta^-_{a_j y}\longrightarrow\nu^-_y.
+\]
+Indeed the measures being integrated at $x$ and $y$ are the directional
+fields with angular weights $(a_j)_*\sigma$ and $(a_{-j})_*\sigma$.
+In slope coordinates at the relevant pole the weights have densities
+\leavevmode\phantomsection\label{n:GRgapsslope}$\pi^{-1}\epsilon/(\epsilon^2+t^2)$ with $\epsilon=e^{-2j}$.
+Apply differentiation to a countable dense family of continuous tests.
+To justify differentiation at these particular poles, apply Fubini first
+at almost every direction, then use rotation covariance and invariance of
+$\mu$ to transfer the Lebesgue point property to each fixed direction.
+
+Choose countably many compact sets in bundle charts covering almost every
+point, on each of which the second convergence is uniform and the limiting
+field and both averaged fields are continuous. This uses Egorov's and
+Lusin's theorems. For almost every $x$ choose returns $y_j\to x$ in one
+such set, using recurrence in a countable neighbourhood base. Pass to
+a subsequence along which \leavevmode\phantomsection\label{n:GRgapsranklim}$T_j/\|T_j\|\to T$ in the chosen frames.
+At $y=y_j$ the second transport is exactly $T_j^\T$, with source $V_x^*$.
+Since the two averages give no mass to the projectivized kernels of $T$
+and $T^\T$, respectively, weak convergence gives
+\[
+ \nu_x=T_*\beta_x,\qquad \nu^-_x=(T^\T)_*\beta^-_x .
+\]
+Here and below a \leavevmode\phantomsection\label{n:GRgapssingular}projective pushforward by a singular map is taken off
+the kernel. Weak convergence follows by cutting off an arbitrarily small
+neighbourhood of that kernel. Consequently the spans
+\leavevmode\phantomsection\label{n:GAPspans}$W_x,W'_x$ of these laws have common dimension
+$\ell=\operatorname{rank}T$, and each law is proper in its span.
+This dimension is $a_1$-invariant and we work separately on each of
+its invariant level sets. We still need to show that restriction
+$W'_x\to W_x^*$ has full rank.
+
+\emph{The pairing of the two spans.}
+A proper law \leavevmode\phantomsection\label{n:GRgapslaw}$\xi$ on the projective space of an $\ell$-dimensional
+space determines a conformal inner product. In a Euclidean frame \leavevmode\phantomsection\label{n:GRgapsminimizer}minimize
+\[
+ B\longmapsto\int\log\frac{v^\T Bv}{v^\T v}\,d\xi([v]),
+ \qquad B>0,\quad \det B=1 .
+\]
+In dimension one this is immediate. Along any nonconstant geodesic,
+diagonalizing in a suitable basis makes the integrand a log sum of
+exponentials up to an additive constant. Its second derivative is a
+variance, strictly positive off a finite union of proper eigenspaces.
+For coercivity let \leavevmode\phantomsection\label{n:GRgapstoplog}$L$ be the logarithm of the largest eigenvalue
+of $B$. For fixed \leavevmode\phantomsection\label{n:GRgapsstrip}$0<\eta_0<1/\ell$, compactness of the dual sphere
+and properness give $\epsilon_0>0$ such that every strip
+$|\langle v,u\rangle|<\epsilon_0$ on the unit sphere, $\|u\|=1$, has
+mass at most $\eta_0$. Otherwise a limiting hyperplane has positive
+mass. Outside the strip perpendicular to a top eigenvector the
+integrand is at least $L+2\log\epsilon_0$, and everywhere it is at
+least $-(\ell-1)L$. The integral thus tends to infinity with $L$.
+The unique minimizer is measurable, by minimization on increasing
+compact sets, and its ray is natural under linear isomorphisms by a
+change of variables.
+
+Use the metric of $\nu_x$ on $W_x$ and its dual metric on $W_x^*$.
+Write \leavevmode\phantomsection\label{n:GAPrestricted}$Q_x(s)$ for the projective pushforward of
+$\nu^-_{x,s}$ by restriction of covectors to $W_x$. Its exceptional
+set is \leavevmode\phantomsection\label{n:GRgapsann}$\mathbb P(W_x^\circ)$, the projectivized annihilator.
+By properness of $\beta^-_x$ this set has $\nu^-_{x,s}$-mass zero
+for almost every $(x,s)$. In fact for every fixed $s\ne p$ the same
+holds for almost every $x$. The upper unipotents preserve the field
+$W$ since they fix $p$, act transitively on the other directions,
+and preserve $\mu$. Thus one can transport any single good direction
+to each prescribed one. In particular $Q_x(q)$ is defined.
+
+Let \leavevmode\phantomsection\label{n:GAPdistance}$D(x,b)$ be the Wasserstein distance of order one
+between $Q_x(q)$ and $Q_x(u_b q)$ for the dual angular metric.
+It is bounded by $\pi/2$. Equivariance and conformality give, for
+every fixed $b$ and positive integer $j$,
+\[
+ D(x,b)=D(a_{-j}x,e^{-2j}b).
+\]
+Moreover $D(\cdot,b)\to0$ in measure as $b\to0$. Indeed,
+\[
+ \nu^-_{x,u_b q}
+ =A^\vee(u_b,u_{-b}x)_*\nu^-_{u_{-b}x,q}
+ \longrightarrow \nu^-_{x,q}
+\]
+in measure for weak convergence in local frames. Take compact sets
+of arbitrarily large measure on which the field is continuous, and
+use invariance to keep both arguments in the same set outside an
+exceptional set of small measure. The transport tends locally to the
+identity. Along an almost everywhere convergent subsequence the
+restriction at each fixed $x$ preserves weak convergence because
+the limit gives zero mass to the exceptional subspace. On compact
+projective space Wasserstein distance metrizes weak convergence.
+This proves the assertion by the subsequence criterion.
+Integrating the preceding identity for $D$ now gives
+$\int D(x,b)\,d\mu(x)=0$ for every $b$.
+
+By Fubini almost every $x$ has $Q_x(s)=Q_x(q)$ for almost every
+$s$. Averaging proves that this common law is the image of
+$\beta^-_x$ by restriction. It is proper on $\mathbb P(W_x^*)$,
+since the inverse image of a proper linear subspace under the
+surjective restriction $V_x^*\to W_x^*$ is proper.
+For almost every $s$, and also at $q$, the span of $\nu^-_{x,s}$
+has dimension $\ell$ by rotation covariance and the invariance of
+the dimension event. Its restriction to $W_x^*$ must therefore
+be an isomorphism. This proves the claimed nondegeneracy.
+
+\emph{Reduction to a line.}
+The inverse of the metric attached to each $\nu^-_{x,s}$ is a ray
+of positive definite symmetric tensors on its span, hence defines
+a ray \leavevmode\phantomsection\label{n:GAPtensors}$M_{x,s}$ in $\Sym^2 V_x^*$ by inclusion.
+For almost every $s$ its restriction to $W_x$ lies on the same positive
+definite ray, by the isomorphism just proved and naturality of the
+metric on the common law. Let \leavevmode\phantomsection\label{n:GRgapsspan}$S_x$ be the essential linear span
+of the rays $M_{x,s}$ over $s$. It is measurable, for example by
+integrating the orthogonal projections onto the rays and taking
+the image. Equivariance and quasi-invariance of angular measure
+make $S$ a $G$-equivariant field. Thus $S_x$ is $\Sp(E_x)$-invariant
+by \cref{prop:inv}. Its restriction lies in the indicated line.
+
+Choose a nonzero positive semidefinite representative \leavevmode\phantomsection\label{n:GRgapsrepresentative}$M$ of one
+of the rays lying in $S_x$. Conjugate the proximal element on $V_x^*$
+so that its dominant eigenvector \leavevmode\phantomsection\label{n:GRgapsdom}$v$ is nonzero on $W_x$ and its
+dominant eigenfunctional $z\in V_x$ has $M(z,z)>0$.
+Both conditions hold on nonempty open dense sets of conjugators
+by irreducibility of the two representations, real analyticity
+and connectedness. Normalize $z$ by $v(z)=1$. Dividing the action
+of the $j$th power on $M$ by the $2j$th power of the dominant
+eigenvalue and taking the limit gives
+$M(z,z)v^{\otimes 2}\in S_x$. Its restriction to $W_x$ has rank one.
+Every nonzero form in the indicated line has rank $\ell$.
+Thus $\ell=1$.
+
+\emph{Separation.}
+Now \leavevmode\phantomsection\label{n:GAPsep}$U_x=\ker W'_x$ complements $W_x$ and both spaces
+are $a_t$-equivariant. Let $\gamma$ be the exponent on $W$ and
+$\delta$ the largest exponent on $U$. Suppose $\delta\ge\gamma$
+on an invariant event of positive measure. Choose within it a compact
+set \leavevmode\phantomsection\label{n:GRgapsreturnbox}$\mathcal B$ of positive measure in a bundle chart where
+$W,U,\beta$ are continuous, the two spaces are complementary and
+all the measures $\beta$ are proper.
+For almost every $x\in\mathcal B$, along all returns $y_j\in\mathcal B$,
+\leavevmode\phantomsection\label{n:GAPratio}\[
+ R_j(x)=
+ \frac{\|T_j|_{U_{y_j}}\|}{\|T_j|_{W_{y_j}}\|}\longrightarrow0 .
+\]
+Indeed, from any subsequence take a further one on which $y_j\to y$
+in $\mathcal B$ and $T_j/\|T_j\|\to T$. Then $T_*\beta_y=\nu_x$
+by the first limit above and properness. Hence $\operatorname{im}T=W_x$.
+Since $T U_y\subset U_x$, the map kills $U_y$ and is nonzero on
+$W_y$. This proves the ratio assertion.
+
+Lift normalized measure on the event to an invariant probability for
+\leavevmode\phantomsection\label{n:GRgapslift}the projective action of the inverse time-one map on the Oseledets
+space of $U$ with forward exponent $\delta$. Such a lift follows by averaging probability kernels
+in measurable orthonormal frames as above, now for the cyclic group.
+Write \leavevmode\phantomsection\label{n:GAPincrement}$f$ for the bounded function on this lift given by
+\[
+ f(x,[v])=\log\|A(a_{-1},x)|_{W_x}\|-
+ \log\frac{\|A(a_{-1},x)v\|}{\|v\|}.
+\]
+Its Birkhoff average is $\delta-\gamma\ge0$ by the two-sided
+multiplicative ergodic theorem. At a return of length $j$ the sum
+is bounded above by $\log R_j(x)$, since transport backward on
+the line has norm $\|T_j|_{W_{y_j}}\|^{-1}$ and the expansion
+on any unit vector of $U_x$ is at least $\|T_j|_{U_{y_j}}\|^{-1}$.
+
+On the lift of $\mathcal B$ let \leavevmode\phantomsection\label{n:GAPinduce}$L$ denote the first
+return map and $F$ the sum of $f$ up to the return. The function $F$
+is integrable by Kac's formula and its sums \leavevmode\phantomsection\label{n:GRgapsbirkhoff}$S_jF$ tend to $-\infty$
+almost surely. Thus $h=\sup_{j\ge0}S_jF$ is finite, with $S_0F=0$.
+From $h=\max(0,F+h\circ L)$ we obtain
+\leavevmode\phantomsection\label{n:GRgapsdeficit}$F=h-h\circ L-d$ with $0\le d\le F^-$.
+The integrable coboundary has mean zero by truncating $h$ from
+above and using dominated convergence. If $d=0$ almost everywhere,
+then $h\circ L^j$ tends to infinity almost surely, contrary to
+recurrence to bounded level sets. Hence the integral of $F$ is
+strictly negative. By the return tower formula its integral for
+the unnormalized restriction equals the integral of $f$ over the
+saturation, nonnegative by the Birkhoff average. This contradiction
+shows that $\gamma>\delta$ almost everywhere.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+By \cref{lem:laws,prop:recover,prop:generate} the hypotheses used in \cref{sec:inv} hold almost everywhere, so
+\cref{prop:inv} applies. For $1\le i\le m$ let \leavevmode\phantomsection\label{n:GAPVi}$V_i\subset\Lambda^iE$ be the span of the $i$-vectors of isotropic
+$i$-planes. In a Darboux basis \leavevmode\phantomsection\label{n:GRgapsdarboux}$e_j,f_j$ a diagonal symplectic element with entries \leavevmode\phantomsection\label{n:GRgapsweights}$e^{s_j},e^{-s_j}$, $s_1>\dots>s_m>0$,
+has the simple dominant eigenline $e_1\wedge\dots\wedge e_i$ in $V_i$; this vector generates $V_i$ because an isotropic
+basis extends to a symplectic one, and $V_i$ is irreducible, since in an orthogonal invariant decomposition (the group is
+closed under transpose) the dominant line lies in one summand, which then contains its orbit. The dual is irreducible
+and proximal by the inverse element. In Hodge frames the singular value decomposition of a symplectic map can be taken
+symplectic, so the \leavevmode\phantomsection\label{n:GRgapssinglogs}top singular logarithm on $V_i$ is $s_1+\dots+s_i$, while the vector obtained by replacing $e_i$ by
+$e_{i+1}$ (or by $f_m$ when $i=m$) is orthogonal to the dominant one, its image is orthogonal to the dominant image,
+and its logarithmic stretch is $s_1+\dots+s_{i-1}+s_{i+1}$ (or $\dots-s_m$). By the min--max principle the second
+singular logarithm on $V_i$ is at least this value, so the first gap is at most $s_i-s_{i+1}$ (or $2s_m$). By
+\cref{prop:gap} the first singular gap on $V_i$ grows linearly, so $\lambda_i>\lambda_{i+1}$ for $i<m$ and
+$\lambda_m>-\lambda_m$, that is $\lambda_m>0$. Symplecticity gives the negative half and \cref{lem:smooth} gives
+$\lambda_1<1$. Finally \cref{thm:main} for $\mathcal C$ gives it for $\cH$.
+\end{proof}
+
+\begin{corollary}\label{cor:dims}
+For \leavevmode\phantomsection\label{n:GRgapssun}$K=\SU(n)$ the vertical spectrum has $(g-1)(n^2-1)$ distinct positive exponents; for $K=\SU(2)$ and $g=2$ it is
+$1>\lambda_1>\lambda_2>\lambda_3>0$.
+\end{corollary}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{Products of distinct simple groups.} For $K=K_1\times K_2$ with non-isomorphic Lie algebras $\kk_1\not\cong\kk_2$ the argument gives
+invariance under $\Sp(E_1)\times\Sp(E_2)$ and simplicity within each factor. Simplicity of the whole spectrum needs
+that no exponent of the first factor equals one of the second, and the boundary argument of \cref{sec:gaps} cannot
+compare exponents of two inequivalent modules. Locally isomorphic factors can be forced to agree: for
+$K=\mathrm{SU}(2)\times\mathrm{SO}(3)$ and $\tau=0$, so that the $\mathrm{SO}(3)$ factor lies in the component of
+representations that lift to $\mathrm{SU}(2)$, the covering map from the $\mathrm{SU}(2)$ character variety to the
+$\mathrm{SO}(3)$ one is equivariant, finite-to-one and volume preserving, and identifies the adjoint local systems, so every
+exponent has multiplicity at least two.
+\item \emph{Genus two, nontrivial components.} When $g=2$ and $\tau\ne0$ the configuration $(A,B,ABA,1)$ used in
+\cref{lem:threetori}(b) and \cref{lem:rankone} lies in the wrong component. Does a point of $\Hom^s_\tau$ with three
+independent centralizers exist for every nonzero $\tau\in\pi_1(K)$? (For $\tau=0$ such points exist when $r\ge2$, and
+none exist when $r=1$ by \cref{lem:rankone}.)
+\item \emph{Other invariant measures.} Over a Teichm\"uller curve or an affine invariant submanifold the base monodromy
+is smaller, and \cref{prop:poly} must be replaced by polynomial dependence on the periods of that submanifold. Which
+twists remain in the monodromy, and do their shears still generate $\spl(E_\rho)$?
+\item \emph{The two cocycles together.} Is any vertical exponent $\lambda_i$ equal to an exponent of the
+Kontsevich--Zorich cocycle? An equality would mean that a vertical and an ordinary logarithmic expansion stay within
+sublinear distance, and the methods here only show that the difference leaves bounded windows on average.
+\item \emph{Size of the exponents.} How are $\lambda_1,\dots,\lambda_m$ distributed in $(0,1)$ as $\dim K\to\infty$?
+The proof gives no lower bound on the gaps.
+\end{enumerate}
+
+\section*{Code and data availability}
+No computer code is used in the proofs. A short script that checks \cref{prop:span} and \cref{lem:Rsimple} numerically
+for $\mathfrak{su}(3)$, $\mathfrak{so}(5)$, $\mathfrak{so}(6)$ and $\mathfrak{so}(7)$ accompanies the source.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+Y.~Shmalo holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+Convex Nexus Capital is included in the funding declaration above. J.~Paik declares no competing interest.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The question of the
+Lyapunov spectrum of character-variety suspensions over the Teichm\"uller flow was posed by Joshua Paik, and it continues
+the closed-orbit work of~\cite{SP,PS}. Yitzchak Shmalo chose the project and directed the agents.
+
+A first proof for $K=\SU(n)$ was developed by OpenAI Codex agents working with a shared mathematical memory: the Hodge
+estimates, the flat projectors, the polynomial dependence and the boundary argument of
+\cref{sec:hodge,sec:poly,sec:inv,sec:gaps} come from that proof, adapted here to a general compact group. Claude
+(Anthropic, model Claude Opus 5.5) read that proof line by line, found the shift-of-argument proof of \cref{prop:span} and its rank-two case analysis, extended
+\cref{lem:threetori,lem:Rsimple,lem:weights} from $\SU(n)$ to every compact simple group, checked the cited theorems
+against their sources, drew \cref{fig:polygon} and wrote the paper. A numerical check in low rank was used as a test of
+\cref{prop:span,lem:Rsimple,lem:threetori}; it is not part of any proof. The proof of \cref{lem:connected}, which
+replaces a cited connectedness result, was written by a Codex agent. Each section was then read line by line by a
+separate Codex agent and by a second Claude agent, and the errors they found were corrected; the numerical checks of
+\cref{lem:threetori,lem:Rsimple} were rerun after the corrections. No proof assistant was used, and the paper has not
+been refereed by a journal.
+
+The authors directed the work and are responsible for the content of the paper and for decisions concerning its
+dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{AGY} A.~Avila, S.~Gou\"ezel and J.-C.~Yoccoz, Exponential mixing for the Teichm\"uller flow, \emph{Publ. Math.
+Inst. Hautes \'Etudes Sci.} \textbf{104} (2006), 143--211. \href{https://doi.org/10.1007/s10240-006-0001-5}{doi:10.1007/s10240-006-0001-5}
+\bibitem{AV} A.~Avila and M.~Viana, Simplicity of Lyapunov spectra: proof of the Zorich--Kontsevich conjecture,
+\emph{Acta Math.} \textbf{198} (2007), 1--56. \href{https://doi.org/10.1007/s11511-007-0012-1}{doi:10.1007/s11511-007-0012-1}
+\bibitem{BF} U.~Bader and A.~Furman, Boundaries, rigidity of representations, and Lyapunov exponents, in
+\emph{Proceedings of the International Congress of Mathematicians, Seoul 2014, Vol.~III}, 71--96; arXiv:1404.5107.
+\bibitem{Delecroix} V.~Delecroix, Cardinality of Rauzy classes, \emph{Ann. Inst. Fourier} \textbf{63} (2013),
+1651--1715; arXiv:1106.0807. \href{https://doi.org/10.5802/aif.2811}{doi:10.5802/aif.2811}
+\bibitem{EFW} A.~Eskin, S.~Filip and A.~Wright, The algebraic hull of the Kontsevich--Zorich cocycle, \emph{Ann. of
+Math. (2)} \textbf{188} (2018), 281--313. \href{https://doi.org/10.4007/annals.2018.188.1.5}{doi:10.4007/annals.2018.188.1.5}
+\bibitem{Filip} S.~Filip, Semisimplicity and rigidity of the Kontsevich--Zorich cocycle, \emph{Invent. Math.}
+\textbf{205} (2016), 617--670; arXiv:1307.7314. \href{https://doi.org/10.1007/s00222-015-0643-3}{doi:10.1007/s00222-015-0643-3}
+\bibitem{Forni} G.~Forni, Deviation of ergodic averages for area-preserving flows on surfaces of higher genus,
+\emph{Ann. of Math. (2)} \textbf{155} (2002), 1--103. \href{https://doi.org/10.2307/3062150}{doi:10.2307/3062150}
+\bibitem{FG} G.~Forni and W.~M.~Goldman, Mixing flows on moduli spaces of flat bundles over surfaces, in
+\emph{Geometry and Physics, Vol.~II}, Oxford Univ. Press, 2018, 519--534; arXiv:1707.03099. \href{https://doi.org/10.1093/oso/9780198802020.003.0021}{doi:10.1093/oso/9780198802020.003.0021}
+\bibitem{FGLM} G.~Forni, W.~M.~Goldman, S.~Lawton and C.~Matheus, Infinitesimal random dynamics of certain Veech
+groups on $\mathrm{SU}(2)$-character varieties, arXiv:2605.11298, 2026.
+\bibitem{Goldman} W.~M.~Goldman, The symplectic nature of fundamental groups of surfaces, \emph{Adv. Math.} \textbf{54}
+(1984), 200--225. \href{https://doi.org/10.1016/0001-8708(84)90040-9}{doi:10.1016/0001-8708(84)90040-9}
+\bibitem{Goldman86} W.~M.~Goldman, Invariant functions on Lie groups and Hamiltonian flows of surface group
+representations, \emph{Invent. Math.} \textbf{85} (1986), 263--302. \href{https://doi.org/10.1007/BF01389091}{doi:10.1007/BF01389091}
+\bibitem{Goldman97} W.~M.~Goldman, Ergodic theory on moduli spaces, \emph{Ann. of Math. (2)} \textbf{146} (1997),
+475--507. \href{https://doi.org/10.2307/2952454}{doi:10.2307/2952454}
+\bibitem{Goto} M.~Got\^o, A theorem on compact semi-simple groups, \emph{J. Math. Soc. Japan} \textbf{1} (1949),
+270--272. \href{https://doi.org/10.2969/jmsj/00130270}{doi:10.2969/jmsj/00130270}
+\bibitem{GR} R.~Guti\'errez-Romo, Classification of Rauzy--Veech groups: proof of the Zorich conjecture, \emph{Invent.
+Math.} \textbf{215} (2019), 741--778; arXiv:1706.04923. \href{https://doi.org/10.1007/s00222-018-0836-7}{doi:10.1007/s00222-018-0836-7}
+\bibitem{Kontsevich} M.~Kontsevich, Lyapunov exponents and Hodge theory, in \emph{The Mathematical Beauty of Physics
+(Saclay, 1996)}, Adv. Ser. Math. Phys.~24, World Scientific, 1997, 318--332.
+\bibitem{Masur} H.~Masur, Interval exchange transformations and measured foliations, \emph{Ann. of Math. (2)}
+\textbf{115} (1982), 169--200. \href{https://doi.org/10.2307/1971341}{doi:10.2307/1971341}
+\bibitem{MeinrenkenNotes} E.~Meinrenken, Lectures on group-valued moment maps and Verlinde formulas,
+lecture notes, \url{https://www.math.utoronto.ca/mein/research/NotreLectures.pdf}.
+
+\bibitem{MF} A.~S.~Mishchenko and A.~T.~Fomenko, Euler equations on finite-dimensional Lie groups, \emph{Math. USSR
+Izv.} \textbf{12} (1978), 371--389. \href{https://doi.org/10.1070/IM1978v012n02ABEH001859}{doi:10.1070/IM1978v012n02ABEH001859}
+\bibitem{PS} J.~Paik and Y.~Shmalo, Simple vertical spectra in every rank and genus, preprint, 2026.
+\bibitem{PX} D.~Pickrell and E.~Z.~Xia, Ergodicity of mapping class group actions on representation varieties, I.
+Closed surfaces, \emph{Comment. Math. Helv.} \textbf{77} (2002), 339--362. \href{https://doi.org/10.1007/s00014-002-8343-1}{doi:10.1007/s00014-002-8343-1}
+\bibitem{Rauzy} G.~Rauzy, \'Echanges d'intervalles et transformations induites, \emph{Acta Arith.} \textbf{34}
+(1979), 315--328. \href{https://doi.org/10.4064/aa-34-4-315-328}{doi:10.4064/aa-34-4-315-328}
+\bibitem{SP} Y.~Shmalo and J.~Paik, Simple Lyapunov spectra on unitary character varieties over closed
+Teichm\"uller orbits, manuscript, 2026.
+\bibitem{Veech} W.~A.~Veech, Gauss measures for transformations on the space of interval exchange maps, \emph{Ann. of
+Math. (2)} \textbf{115} (1982), 201--242. \href{https://doi.org/10.2307/1971391}{doi:10.2307/1971391}
+\bibitem{Zorich} A.~Zorich, Deviation for interval exchange transformations, \emph{Ergodic Theory Dynam. Systems}
+\textbf{17} (1997), 1477--1499. \href{https://doi.org/10.1017/S0143385797086215}{doi:10.1017/S0143385797086215}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\addcontentsline{toc}{section}{Table of notation}
+Each entry links to the section where the symbol is used and, separately, to the passage that defines it; the page
+number of that passage is printed.
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{p{0.17\textwidth}p{0.47\textwidth}p{0.11\textwidth}p{0.13\textwidth}}
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Defined}\\ \hline
+\endfirsthead
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Defined}\\ \hline
+\endhead
+$\lambda_i$, $-\lambda_i$ & ordered positive Lyapunov exponents of $A_E$ and their negative partners & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:GRintropositives]{p.\,\pageref*{n:GRintropositives}}\\
+$\Sp(E_\rho)$ & group preserving the Goldman symplectic form on the fibre & \hyperref[sec:intro]{\S\ref*{sec:intro}} & \hyperref[n:GRintrosympgroup]{p.\,\pageref*{n:GRintrosympgroup}}\\
+$K$ & compact connected simple Lie group & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:K]{p.\,\pageref*{n:K}}\\
+$\kk$, $\langle\,,\rangle$ & Lie algebra of $K$ and an invariant inner product & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:kk]{p.\,\pageref*{n:kk}}\\
+$T$, $\ft$ & maximal torus and its Lie algebra & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:ft]{p.\,\pageref*{n:ft}}\\
+$r$ & rank of $K$ & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:r]{p.\,\pageref*{n:r}}\\
+$\Phi$, $\Phi^+$, $\Delta$ & roots, positive roots, simple roots & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:Phi]{p.\,\pageref*{n:Phi}}\\
+$\tilde\alpha$, $\tilde H_\alpha$ & real root $-i\alpha|_\ft$ and its metric dual in $\ft$ & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:realroots]{p.\,\pageref*{n:realroots}}\\
+$E_\alpha$, $H_\alpha$, $\xi_\alpha$ & root vectors, metric duals of the roots, components of $\xi$ & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:Ealpha]{p.\,\pageref*{n:Ealpha}}\\
+$\zz(h)$, $\zz(x)$ & centralizer in $\kk$ of a group or Lie algebra element & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:zz]{p.\,\pageref*{n:zz}}\\
+$T_h$ & maximal torus through a regular $h$ & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:TA]{p.\,\pageref*{n:TA}}\\
+$K_{\rm reg}$ & regular elements of $K$ & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:Kreg]{p.\,\pageref*{n:Kreg}}\\
+$\pi_h$ & orthogonal projection onto $\zz(h)$ & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:pih]{p.\,\pageref*{n:pih}}\\
+$Q(h)$ & analytic endomorphism with image $\zz(h)$ (\cref{lem:Q}) & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:Q]{p.\,\pageref*{n:Q}}\\
+$s^\alpha$ & eigenvalue of $\Ad_s$ on the root space $\kk_\alpha$ & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:GPsalpha]{p.\,\pageref*{n:GPsalpha}}\\
+$\Ad_h$, $\ad x$ & adjoint action of a group element and bracket with a Lie algebra element & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:GPadjoints]{p.\,\pageref*{n:GPadjoints}}\\
+$p_h(\lambda)$ & characteristic polynomial of $\Ad_h$ & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:GPcharpoly]{p.\,\pageref*{n:GPcharpoly}}\\
+$q_h(\lambda)$ & quotient of $p_h$ by $(\lambda-1)^r$ & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:GPqreduced]{p.\,\pageref*{n:GPqreduced}}\\
+local class function & germ invariant under conjugation by elements near the identity & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:GPlocalclass]{p.\,\pageref*{n:GPlocalclass}}\\
+$\nabla f(h)$ & gradient paired with $Y$ along $e^{\varepsilon Y}h$ & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:GPgrad]{p.\,\pageref*{n:GPgrad}}\\
+$\kk_\C$, $\kk_\alpha$ & complexified Lie algebra and its root subspace for $\alpha$ & \hyperref[sec:groups]{\S\ref*{sec:groups}} & \hyperref[n:GJroots]{p.\,\pageref*{n:GJroots}}\\
+$H$ (\S\ref*{sec:reps}) & simply connected cover $\widetilde K$ of $K$, in the proof of \cref{lem:connected}; not $H_\alpha$ or $\cH$ & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:connH]{p.\,\pageref*{n:connH}}\\
+$\mathcal R_\tau$, $\mathcal R^s_\tau$ & lifted relation variety in $H^{2g}$ and its locus with $\zz=0$ & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:connR]{p.\,\pageref*{n:connR}}\\
+$\mathcal D$ & pairs $(A,B)\in H^2$ with $\zz(A)\cap\zz(B)\ne0$ & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:connD]{p.\,\pageref*{n:connD}}\\
+$\mathcal U$ & tuples in $\mathcal R_\tau$ whose first pair is outside $\mathcal D$ & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:connU]{p.\,\pageref*{n:connU}}\\
+$\pi$ & fundamental group of $S$ & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:pi]{p.\,\pageref*{n:pi}}\\
+$\Hom_\tau$ & representations with obstruction class $\tau\in\pi_1(K)$ & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:Homtau]{p.\,\pageref*{n:Homtau}}\\
+$\zz(\rho)$, $Z_K(\rho)$ & infinitesimal and group centralizer of $\rho$ & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:zrho]{p.\,\pageref*{n:zrho}}\\
+$\Hom^s_\tau$ & representations in $\Hom_\tau$ with $\zz(\rho)=0$ & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:Homs]{p.\,\pageref*{n:Homs}}\\
+$Y=Y_\tau$ & fibre: characters with centralizer $Z(K)$ & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:Y]{p.\,\pageref*{n:Y}}\\
+$m$ & $(g-1)\dim K$, half the dimension of $Y$ & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:m]{p.\,\pageref*{n:m}}\\
+$E_\rho$ & $H^1(S;\kk_{\Ad\rho})$, tangent space of $Y$ & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:E]{p.\,\pageref*{n:E}}\\
+$\omega$ & Goldman symplectic form & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:omega]{p.\,\pageref*{n:omega}}\\
+$\eta$ & normalized Goldman volume & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:eta]{p.\,\pageref*{n:eta}}\\
+$\Mod(S)$ & mapping class group & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:Mod]{p.\,\pageref*{n:Mod}}\\
+$S$, $g$, $*$ & closed oriented surface, its genus and chosen base point & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:GRrepssurface]{p.\,\pageref*{n:GRrepssurface}}\\
+$\tau$ & obstruction class in $\pi_1(K)$ of a representation & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:GRrepsobstruction]{p.\,\pageref*{n:GRrepsobstruction}}\\
+$\rho$ & representation of $\pi$ in $K$, also its character on the quotient & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:GRrepsrepresentation]{p.\,\pageref*{n:GRrepsrepresentation}}\\
+$Z(K)$ & centre of $K$, the required stabilizer on the principal locus & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:GRrepscenter]{p.\,\pageref*{n:GRrepscenter}}\\
+$n$ & dimension of the simply connected cover $H$ & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:GRrepsdimcover]{p.\,\pageref*{n:GRrepsdimcover}}\\
+$A_i,B_i$, $[A,B]$ & handle holonomies in $H$ and the group commutator $ABA^{-1}B^{-1}$ & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:GRrepscommutator]{p.\,\pageref*{n:GRrepscommutator}}\\
+$L$, $X$ & centralizer in $H$ and the nonzero Cartan element it centralizes & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:GRrepscentli]{p.\,\pageref*{n:GRrepscentli}}\\
+$s$ & dimension of the infinitesimal centralizer of the first commutator argument & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:GRrepscentraldim]{p.\,\pageref*{n:GRrepscentraldim}}\\
+$u$ & prescribed value of the commutator map & \hyperref[sec:reps]{\S\ref*{sec:reps}} & \hyperref[n:GRrepscommvalue]{p.\,\pageref*{n:GRrepscommvalue}}\\
+$\cH$ & component of a stratum of abelian differentials & \hyperref[sec:strata]{\S\ref*{sec:strata}} & \hyperref[n:H]{p.\,\pageref*{n:H}}\\
+$\Sigma$ & zero set & \hyperref[sec:strata]{\S\ref*{sec:strata}} & \hyperref[n:Sigma]{p.\,\pageref*{n:Sigma}}\\
+$\mathcal C$ & finite manifold cover of $\cH$ by marked surfaces & \hyperref[sec:strata]{\S\ref*{sec:strata}} & \hyperref[n:Cc]{p.\,\pageref*{n:Cc}}\\
+$G$, $r_\theta$, $u_b$ & $SL_2(\R)$, rotations, upper unipotents & \hyperref[sec:strata]{\S\ref*{sec:strata}} & \hyperref[n:G]{p.\,\pageref*{n:G}}\\
+$a_t$ & Teichm\"uller flow $\operatorname{diag}(e^t,e^{-t})$ & \hyperref[sec:strata]{\S\ref*{sec:strata}} & \hyperref[n:at]{p.\,\pageref*{n:at}}\\
+$\cX$ & flat bundle over $\mathcal C$ with fibre $Y$ & \hyperref[sec:strata]{\S\ref*{sec:strata}} & \hyperref[n:cX]{p.\,\pageref*{n:cX}}\\
+$\mu$ & Masur--Veech measure times $\eta$ & \hyperref[sec:strata]{\S\ref*{sec:strata}} & \hyperref[n:mu]{p.\,\pageref*{n:mu}}\\
+$A_E$ & vertical derivative cocycle & \hyperref[sec:strata]{\S\ref*{sec:strata}} & \hyperref[n:AE]{p.\,\pageref*{n:AE}}\\
+$E$ & vertical tangent bundle of the flat bundle $\cX$ & \hyperref[sec:strata]{\S\ref*{sec:strata}} & \hyperref[n:GRstratavertical]{p.\,\pageref*{n:GRstratavertical}}\\
+$H^1(S,\Sigma;\C)$ & relative cohomology giving the ambient space of periods & \hyperref[sec:strata]{\S\ref*{sec:strata}} & \hyperref[n:GJperiod]{p.\,\pageref*{n:GJperiod}}\\
+$\widetilde{\mathcal C}$ & universal cover used to construct the flat bundle & \hyperref[sec:strata]{\S\ref*{sec:strata}} & \hyperref[n:GJcover]{p.\,\pageref*{n:GJcover}}\\
+Hodge norm & $L^2$ norm of the harmonic representative for the flat connection & \hyperref[sec:strata]{\S\ref*{sec:strata}} & \hyperref[n:GJhodge]{p.\,\pageref*{n:GJhodge}}\\
+$\Al$ & open alcove & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:alcove]{p.\,\pageref*{n:alcove}}\\
+$Y_c$, $\widetilde Y_c$ & characters with $\rho(c)$ regular, and their frame cover & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:Ytilde]{p.\,\pageref*{n:Ytilde}}\\
+$\theta_c$ & eigenangle vector of $\rho(c)$ in $\Al$ & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:theta]{p.\,\pageref*{n:theta}}\\
+$\iota_C$ & identification of $\ft$ with $\zz(C)$ & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:iota]{p.\,\pageref*{n:iota}}\\
+$h^c_X$ & twist Hamiltonian $\langle X,\theta_c\rangle$ & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:hc]{p.\,\pageref*{n:hc}}\\
+$\Phi_{c,s}$ & generalized twist flow at time $s\in\ft$ & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:Phic]{p.\,\pageref*{n:Phic}}\\
+$N_c$ & shear of the Dehn twist $T_c$ & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:Nc]{p.\,\pageref*{n:Nc}}\\
+$q_c$ & quadratic form of $N_c$ in $\Sym^2E_\rho^*$ & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:qc]{p.\,\pageref*{n:qc}}\\
+$\Lambda_c$ & span of the eigenangle differentials of $c$ & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:Lambdac]{p.\,\pageref*{n:Lambdac}}\\
+$M_{cd}$ & pairing matrix of two curves crossing once & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:Mcd]{p.\,\pageref*{n:Mcd}}\\
+$C$, $gT$ & holonomy of $c$ and a frame carrying it to the chosen alcove by conjugation & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:GJframe]{p.\,\pageref*{n:GJframe}}\\
+$\log_\Al$ & inverse of the exponential on a chosen local branch in the alcove & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:GJlog]{p.\,\pageref*{n:GJlog}}\\
+$T_c$, $k$ & Dehn twist along $c$ and the integer power being differentiated & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:GJtwist]{p.\,\pageref*{n:GJtwist}}\\
+$I$ in \eqref{eq:twist} & identity on the tangent space at the character & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:GJidentity]{p.\,\pageref*{n:GJidentity}}\\
+$v_i$, $h_i$ & orthonormal basis of $\ft$ and the functions $h^c_{v_i}$ & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:GJbasis]{p.\,\pageref*{n:GJbasis}}\\
+$X_h$ & Hamiltonian vector field of $h$ for the chosen sign of the symplectic form & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:GJham]{p.\,\pageref*{n:GJham}}\\
+$\{\ell,m\}$ & Poisson pairing of two linear forms by the inverse symplectic form & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:GJbracket]{p.\,\pageref*{n:GJbracket}}\\
+$p$, $C,D$, $\epsilon$ & crossing point, holonomies based there and oriented intersection sign & \hyperref[sec:twists]{\S\ref*{sec:twists}} & \hyperref[n:GJcross]{p.\,\pageref*{n:GJcross}}\\
+$\cA$, $\Pi$ & alphabet and standard permutation & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:alphabet]{p.\,\pageref*{n:alphabet}}\\
+$\gamma_\alpha$, $u_\alpha$ & cylinder core curves and based loops & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:gamma]{p.\,\pageref*{n:gamma}}\\
+$\mathrm{Int}$ & intersection matrix of the loops $u_\alpha$ & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:Int]{p.\,\pageref*{n:Int}}\\
+$I$ & $2g$ letters with nonsingular intersection minor & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:I]{p.\,\pageref*{n:I}}\\
+$\Gamma_0$, $\cF$ & twist group and its family of curves & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:F]{p.\,\pageref*{n:F}}\\
+$d$, $\Pi_t,\Pi_b$ & number of letters and their top and bottom orders & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:GJletters]{p.\,\pageref*{n:GJletters}}\\
+$a,b$ & first top and first bottom letters, each last in the other order for a standard permutation & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:GJstandard]{p.\,\pageref*{n:GJstandard}}\\
+inverted letters & pair appearing in opposite orders in the two rows & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:GJinverted]{p.\,\pageref*{n:GJinverted}}\\
+$M$ & unit-area translation surface carrying the chosen generators & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:GJsurface]{p.\,\pageref*{n:GJsurface}}\\
+$\zeta_\alpha$, $\zeta_a,\zeta_b$ & oriented side vectors before area normalization, with $1+i$ and $1-i$ at the two distinguished letters & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:GJside]{p.\,\pageref*{n:GJside}}\\
+$P$ & convex suspension polygon with $2d$ sides before gluing & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:GJpolygon]{p.\,\pageref*{n:GJpolygon}}\\
+$C_\alpha$ & cylinder obtained by identifying the two sides marked $\alpha$ & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:GJcylinder]{p.\,\pageref*{n:GJcylinder}}\\
+$c,h$, $x,y$, $t$ & circumference, height, longitudinal and transverse coordinates, and shear parameter of the cylinder & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:GJshear]{p.\,\pageref*{n:GJshear}}\\
+$\mathrm{Int}_{II}$ & principal submatrix of the intersection form on the selected generators & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:GJminor]{p.\,\pageref*{n:GJminor}}\\
+$N$ & regular neighbourhood of the bouquet of $2g$ based loops & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:GJbouquet]{p.\,\pageref*{n:GJbouquet}}\\
+$e',f'$ & projections of $[u_e],[u_f]$ perpendicular to the first two loop classes for the intersection form & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:GJproj]{p.\,\pageref*{n:GJproj}}\\
+$e'\mathbin{\cdot}f'$ & algebraic intersection of the two projected homology classes & \hyperref[sec:curves]{\S\ref*{sec:curves}} & \hyperref[n:GJpairing]{p.\,\pageref*{n:GJpairing}}\\
+$u,v$, $*$ & based loops and their common vertex & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPbased]{p.\,\pageref*{n:GPbased}}\\
+$u_1,\ldots,u_4$, $N$ & four loops and their regular neighbourhood & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPneigh]{p.\,\pageref*{n:GPneigh}}\\
+$C$, $h$ & closed complement of $N$ and its genus & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPcomp]{p.\,\pageref*{n:GPcomp}}\\
+$\rho_N$, $\rho_C$, $\partial$ & restrictions of $\rho$ to the two pieces and their oriented boundary loop & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPrestr]{p.\,\pageref*{n:GPrestr}}\\
+$k$, $Z_K(k)$, $L$ & noncentral element, its centralizer and a representative of the conjugacy class of the centralizer & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPnoncentral]{p.\,\pageref*{n:GPnoncentral}}\\
+$\xi$, $x$ & shift in $\kk$ and variable in the torus algebra $\ft$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPshiftxi]{p.\,\pageref*{n:GPshiftxi}}\\
+$[\xi,\ft]^\perp$ & orthogonal complement of the brackets of $\xi$ with elements of $\ft$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPshiftperp]{p.\,\pageref*{n:GPshiftperp}}\\
+$\xi_0$, $\xi_\alpha$ & torus term and root coefficient of the shift & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPxicomp]{p.\,\pageref*{n:GPxicomp}}\\
+$\beta$ & vector orthogonal to every shifted centralizer & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPnormalbeta]{p.\,\pageref*{n:GPnormalbeta}}\\
+$y$, $\varepsilon$ & regular torus direction and small parameter with $x=y/\varepsilon$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPshiftpar]{p.\,\pageref*{n:GPshiftpar}}\\
+$\zeta(\varepsilon)$ & solution of $[y+\varepsilon\xi,\zeta]=\varepsilon\beta$ perpendicular to the kernel & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPzetafn]{p.\,\pageref*{n:GPzetafn}}\\
+$\zeta_j$ & coefficient of $\varepsilon^j$ in $\zeta$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPzetaser]{p.\,\pageref*{n:GPzetaser}}\\
+$(\cdot)_\ft$ & component in the torus algebra & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPtoruscomp]{p.\,\pageref*{n:GPtoruscomp}}\\
+$c_\gamma$ & ratio $\beta_\gamma/\xi_\gamma$ of root coefficients & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPratio]{p.\,\pageref*{n:GPratio}}\\
+$n(\alpha,\delta,\gamma)$ & alternating pairing of $[E_\alpha,E_\delta]$ with $E_\gamma$ for a zero-sum triple & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPtripleform]{p.\,\pageref*{n:GPtripleform}}\\
+$\tau=\{a,b,c\}$ & unordered zero-sum triple of roots, locally given an ordering & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPrtau]{p.\,\pageref*{n:GPrtau}}\\
+$n_\tau$, $\Xi_\tau$, $s_\tau$ & triple pairing, product of the three root coefficients of $\xi$, and sum of their three ratios & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPntau]{p.\,\pageref*{n:GPntau}}\\
+$-\tau$ & triple with all roots negated & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPmirror]{p.\,\pageref*{n:GPmirror}}\\
+$\kappa_\tau$ & sum of $n_\tau\Xi_\tau$ and the corresponding term for $-\tau$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPkappa]{p.\,\pageref*{n:GPkappa}}\\
+$a_\tau,b_\tau,c_\tau$ & three roots in the chosen ordering of a triple in \eqref{eq:triples} & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPabct]{p.\,\pageref*{n:GPabct}}\\
+$\Psi$ & rank-two subsystem spanned by two roots of a triple through $a$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPsubsys]{p.\,\pageref*{n:GPsubsys}}\\
+$\ell_\Psi$, $\lambda_\tau$ & reference linear form on $\ker a$ and multiplier giving the restriction of $b_\tau$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPlambda]{p.\,\pageref*{n:GPlambda}}\\
+$A_1\times A_1$, $A_2$, $B_2$, $G_2$ & possible rank-two root system types in the residue calculation & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPtypes]{p.\,\pageref*{n:GPtypes}}\\
+$e_1,e_2$, $\tau_\pm$ & coordinate vectors and representatives of the two pairs of opposite triples in $B_2$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPBtwo]{p.\,\pageref*{n:GPBtwo}}\\
+$s_1,s_2,s_3$ & short roots of $G_2$ chosen with sum zero & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPGtwo]{p.\,\pageref*{n:GPGtwo}}\\
+$\tau_S$, $\tau_L$, $\tau_{ij}$ & all-short, all-long and mixed triples in $G_2$, with $(i,j)$ cyclic & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPGtrip]{p.\,\pageref*{n:GPGtrip}}\\
+$s_{ij},s_L,s_S$ & sums of ratios for the indicated $G_2$ triples & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPGcoef]{p.\,\pageref*{n:GPGcoef}}\\
+$\kappa_{ij}$, $\kappa_L$, $\mu_{ij}$ & paired coefficients in the residue equation and its nonzero root-dependent multiplier & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPGkappa]{p.\,\pageref*{n:GPGkappa}}\\
+$t$ & scale factor on short-root components & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPtscale]{p.\,\pageref*{n:GPtscale}}\\
+$h$, $\ft_\C$ & element of the complexified torus algebra prescribed by its simple-root values & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPhshift]{p.\,\pageref*{n:GPhshift}}\\
+$A,B$, $T_A$ & generic pair of group elements and the maximal torus through $A$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPpairAB]{p.\,\pageref*{n:GPpairAB}}\\
+$W$ & orthogonal complement of $(1-\Ad_{B^{-1}})\zz(A)$ for the products $sB$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPWshift]{p.\,\pageref*{n:GPWshift}}\\
+$x_i$, $s_i$ & finitely many torus directions testing the span and their exponentials at scale $\varepsilon$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPprobe]{p.\,\pageref*{n:GPprobe}}\\
+$F(B)$ & sum of squared minors testing the dimensions of the centralizer span & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPFmin]{p.\,\pageref*{n:GPFmin}}\\
+$Z^1(\pi;\kk_{\Ad\rho})$ & one-cocycles with coefficients in the adjoint local system & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPonecoc]{p.\,\pageref*{n:GPonecoc}}\\
+$w$, $C$ & infinitesimal variation of the representation and holonomy of the based loop $c$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPwone]{p.\,\pageref*{n:GPwone}}\\
+$X$, $\delta X$ & primitive on the pair and its coboundary $X-\Ad_{\rho(\cdot)}X$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPprimitive]{p.\,\pageref*{n:GPprimitive}}\\
+$X_0$, $w'$ & first primitive at $u$ and the variation left after subtracting its coboundary & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPwprime]{p.\,\pageref*{n:GPwprime}}\\
+$X_1$ & element of $\zz(A)$ with $w'(v)=(\Ad_B-1)X_1$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPXone]{p.\,\pageref*{n:GPXone}}\\
+$A,B,C$ & three group elements whose infinitesimal centralizers are tested for independence & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPABC]{p.\,\pageref*{n:GPABC}}\\
+$x,y,z$ & three based loops with independent homology classes in genus two & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPxyz]{p.\,\pageref*{n:GPxyz}}\\
+$s$, $\xi$, $\eta$ & regular torus element and the two directions conjugating it in the three-torus test & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPtori]{p.\,\pageref*{n:GPtori}}\\
+$X,Y,Z$ & torus vectors in a possible linear dependence of the three centralizers & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPXYZ]{p.\,\pageref*{n:GPXYZ}}\\
+$\chi(N)$ & Euler characteristic of the bouquet neighbourhood & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPeuler]{p.\,\pageref*{n:GPeuler}}\\
+$t$ & generator crossing the complementary annulus in the genus-two presentation & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPstable]{p.\,\pageref*{n:GPstable}}\\
+$A_0,B_0,C_0$ & images of $x,y,z$ in the test representation, with $C_0=A_0B_0A_0$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPwitness]{p.\,\pageref*{n:GPwitness}}\\
+$a_i$, $e_i$ & diagonal entries of $A_0$ and cyclically indexed coordinate vectors & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPcycle]{p.\,\pageref*{n:GPcycle}}\\
+$X$, $y_k$, $z_k$ & diagonal term and coefficients of $B_0^k,C_0^k$ in a cyclic band relation & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPbands]{p.\,\pageref*{n:GPbands}}\\
+$m_j$ & exponent of the diagonal entry $a_j$ in the band monomial & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPpowers]{p.\,\pageref*{n:GPpowers}}\\
+$\theta$, $\alpha_k$ & highest root and simple root having coefficient two in it & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPhigh]{p.\,\pageref*{n:GPhigh}}\\
+$a,b$, $\xi$ & torus elements in the test pair and direction perturbing $b$ on the left & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPtorpar]{p.\,\pageref*{n:GPtorpar}}\\
+$p,q$, $Q$ & angle parameters of $a,b$ and their sum $p+q$ in the trigonometric test & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPangles]{p.\,\pageref*{n:GPangles}}\\
+$\eta$, $\eta'$ & infinitesimal changes of frame for the centralizers of $B_0,C_0$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPetap]{p.\,\pageref*{n:GPetap}}\\
+$h,h'$ & torus vectors in the injectivity test & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPhhp]{p.\,\pageref*{n:GPhhp}}\\
+$q^*$ & limiting angle with value $\pi/2$ on $\alpha_k$ and zero on the other simple roots & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPqstar]{p.\,\pageref*{n:GPqstar}}\\
+$m_k(\alpha)$ & coefficient of $\alpha_k$ in the simple-root expansion of $\alpha$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPmk]{p.\,\pageref*{n:GPmk}}\\
+$\hat k$ & vector $k-k^{-1}$ for a lift to $\SU(2)$, viewed in $\mathfrak{su}(2)\cong\R^3$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPquat]{p.\,\pageref*{n:GPquat}}\\
+$X,Y,Z$ & lifted holonomies of the three oriented loops in the rank-one case & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPrankXYZ]{p.\,\pageref*{n:GPrankXYZ}}\\
+$\times$, $\cdot$ & cross product and dot product of the rank-one vectors & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPvec]{p.\,\pageref*{n:GPvec}}\\
+$\Delta(\rho)$ & determinant of $\hat X,\hat Y,\hat Z$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPdet]{p.\,\pageref*{n:GPdet}}\\
+$w\in E_\rho$ & cohomology class annihilated by all the eigenangle differentials under test & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPwclass]{p.\,\pageref*{n:GPwclass}}\\
+$A,B,E$ & holonomies of the selected loops $u_a,u_b,u_e$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPbouquet]{p.\,\pageref*{n:GPbouquet}}\\
+$X,Y$ & primitives of the same variation at $u_e$ in the centralizers of $A$ and $B$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPXY]{p.\,\pageref*{n:GPXY}}\\
+$x$ & scalar in $X=x\hat A$ for genus two and rank one & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GPscalarx]{p.\,\pageref*{n:GPscalarx}}\\
+$a^\alpha,b^\alpha$ & root characters of the two torus elements, with arguments $\tilde\alpha(p)$ and $2\tilde\alpha(q)$ & \hyperref[sec:recover]{\S\ref*{sec:recover}} & \hyperref[n:GJangles]{p.\,\pageref*{n:GJangles}}\\
+$R$ & $\pi_C\pi_D\pi_C$ on $\zz(C)$ & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:R]{p.\,\pageref*{n:R}}\\
+$U$ & $\pi_C\pi_{CD}\pi_C$ on $\zz(C)$ & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:U]{p.\,\pageref*{n:U}}\\
+$G$, $G_{ij}$ & simple-root Gram matrix and its entries & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPGram]{p.\,\pageref*{n:GPGram}}\\
+$c_i$, $C$ & positive weights and their diagonal matrix & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPweights]{p.\,\pageref*{n:GPweights}}\\
+$c'$, $\delta$ & weights on the smaller diagram and the small weight of the deleted leaf & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPleaf]{p.\,\pageref*{n:GPleaf}}\\
+$G'$, $C'$, $N'$ & smaller Gram and weight matrices and their product $C'^{1/2}G'C'^{1/2}$ & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPblock]{p.\,\pageref*{n:GPblock}}\\
+$g$, $\T$ & weighted last column above the diagonal and matrix transpose & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPcolumn]{p.\,\pageref*{n:GPcolumn}}\\
+$u'$ & eigenvector of the smaller weighted Gram matrix & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPoldvec]{p.\,\pageref*{n:GPoldvec}}\\
+$(x,1)$ & new eigenvector normalized at the leaf & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPnewvec]{p.\,\pageref*{n:GPnewvec}}\\
+$j$ & index of the neighbour of the leaf $\alpha_r$ & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPnbr]{p.\,\pageref*{n:GPnbr}}\\
+$C,D$ & group elements whose centralizers and product define the two compressed projections & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPCD]{p.\,\pageref*{n:GPCD}}\\
+$\lambda$, $P_i$ & spectral variable and projections onto the eigenlines of $R$ in $\zz(C)$ & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPeigen]{p.\,\pageref*{n:GPeigen}}\\
+$\Delta$, $N$ & discriminant of the reduced characteristic polynomial of $R$ and exponent clearing denominators & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPdisc]{p.\,\pageref*{n:GPdisc}}\\
+$a,b$, $\tau$, $\xi$ & torus elements, small real parameter and direction of conjugation in the test for $R,U$ & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPpert]{p.\,\pageref*{n:GPpert}}\\
+$B_c$, $I$ & positive semidefinite form $\sum_ic_i\,\tilde\alpha_i\otimes\tilde\alpha_i$ and identity operator on $\ft$ & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPBc]{p.\,\pageref*{n:GPBc}}\\
+$A$, $e$ & map listing real simple-root evaluations and an eigenvector of $B_c$ & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPAmat]{p.\,\pageref*{n:GPAmat}}\\
+$\eta$, $f_\alpha$ & change of frame of the product torus and multiplier of the coefficient $\xi_\alpha$ & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPtilt]{p.\,\pageref*{n:GPtilt}}\\
+$e_k,e_l$ & eigenvectors of $B_c$ used in the limiting matrix entries & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPeigens]{p.\,\pageref*{n:GPeigens}}\\
+$\spl(E_\rho)$ & Lie algebra of infinitesimal symplectic maps of the fibre tangent space & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPsp]{p.\,\pageref*{n:GPsp}}\\
+$\mathfrak g$, $\Sym^2E_\rho^*$ & algebra generated by the shears, viewed in the space of quadratic forms & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPgenalg]{p.\,\pageref*{n:GPgenalg}}\\
+$c,d,e$ & crossing curves and their product curve with respective holonomies $C,D,CD$ & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPcurves]{p.\,\pageref*{n:GPcurves}}\\
+$p_i$ & singular values of $M_{cd}$ in decreasing order & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPsing]{p.\,\pageref*{n:GPsing}}\\
+$x_i,y_i$ & eigenangle covectors for $c,d$ in the two singular bases & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPcovec]{p.\,\pageref*{n:GPcovec}}\\
+$\{\,,\}$, $\delta_{ij}$ & Poisson bracket induced by the symplectic form and Kronecker delta & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPbracket]{p.\,\pageref*{n:GPbracket}}\\
+$f_i$ & coefficients of the squares in the iterated double bracket & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPvand]{p.\,\pageref*{n:GPvand}}\\
+$n_k$, $Q$ & angle differentials of $e$ and pairing matrix $M_{ce}$ in the chosen bases & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPproduct]{p.\,\pageref*{n:GPproduct}}\\
+$W$ & maximal subspace whose symmetric square lies in $\mathfrak g$ & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPWmax]{p.\,\pageref*{n:GPWmax}}\\
+$v$, $y_0$ & covector with square in $\mathfrak g$ and a covector in $W$ pairing to one with it & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPv]{p.\,\pageref*{n:GPv}}\\
+$vW$ & space of products of $v$ with the covectors in $W$ & \hyperref[sec:generate]{\S\ref*{sec:generate}} & \hyperref[n:GPvW]{p.\,\pageref*{n:GPvW}}\\
+$\mathbf H$ & Hodge metric & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:Hodge]{p.\,\pageref*{n:Hodge}}\\
+$\mathbb L$ & orthogonal flat bundle with monodromy $\Ad\rho$ & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgelocal]{p.\,\pageref*{n:GRhodgelocal}}\\
+$k$ & bound on the total tensor degree, counting dual factors & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgedegree]{p.\,\pageref*{n:GRhodgedegree}}\\
+$\beta$ & smooth closed representative before harmonic projection & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgeclosed]{p.\,\pageref*{n:GRhodgeclosed}}\\
+$\nabla$, $\nabla^*$ & flat differential on sections of $\mathbb L$ and its formal adjoint & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgeconnection]{p.\,\pageref*{n:GRhodgeconnection}}\\
+$\nabla^*\nabla$ & invertible Laplacian on sections of the flat bundle & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgelaplacian]{p.\,\pageref*{n:GRhodgelaplacian}}\\
+$\alpha$, $f$, $h$ & harmonic representative and its two coefficients in translation coordinates $u+iv$ & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgeform]{p.\,\pageref*{n:GRhodgeform}}\\
+$E_\C$, $E^\pm$ & complexification and harmonic summands of types $(1,0)$ and $(0,1)$ at the centre & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgecomplex]{p.\,\pageref*{n:GRhodgecomplex}}\\
+$J$ & matrix of the flat Hermitian form in an adapted orthonormal frame & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgesignature]{p.\,\pageref*{n:GRhodgesignature}}\\
+$w$, $z$ & translation coordinate and disk parameter for $w\mapsto w+z\bar w$ & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgecoordinates]{p.\,\pageref*{n:GRhodgecoordinates}}\\
+$Z(z)$ & map from $E^+$ to $E^-$ whose graph is the new positive space & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgegraph]{p.\,\pageref*{n:GRhodgegraph}}\\
+$u,v$, $\mathbf H_u,\mathbf H_v$ & real disk coordinates and corresponding derivatives of the Hodge metric & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgediskcoords]{p.\,\pageref*{n:GRhodgediskcoords}}\\
+$M$ & map replacing $dw$ by $d\bar w$ with the coefficient unchanged & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgemultiplier]{p.\,\pageref*{n:GRhodgemultiplier}}\\
+$b$, $s$, $W^{1,2}$ & negative harmonic part, section and its first-order Sobolev space & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgesplit]{p.\,\pageref*{n:GRhodgesplit}}\\
+$U$ & contraction taking $b+\bar\partial s$ to $\partial s$ for the type components of $\nabla$ & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgecontraction]{p.\,\pageref*{n:GRhodgecontraction}}\\
+$a$, $\alpha$ & initial positive harmonic form and the solution of $(I-zUM)\alpha=a$ & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgepositive]{p.\,\pageref*{n:GRhodgepositive}}\\
+$Z^*$ & Hermitian adjoint of the graph map & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgeadjoint]{p.\,\pageref*{n:GRhodgeadjoint}}\\
+$\Delta$ & sum of the two second partial derivatives in the disk coordinates & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgedisklap]{p.\,\pageref*{n:GRhodgedisklap}}\\
+$V$, $A_V$ & tensor construction on $E$ and its induced transport & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgetensor]{p.\,\pageref*{n:GRhodgetensor}}\\
+$W_x$, $P_x$ & equivariant subspace and its orthogonal projector at $x$ & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgeequivariant]{p.\,\pageref*{n:GRhodgeequivariant}}\\
+$\ell$, $b$ & dimension of that subspace and a unit generator of its determinant line & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgeline]{p.\,\pageref*{n:GRhodgeline}}\\
+$D(z)$, $D_j$ & metric on $\Lambda^\ell V$ and its derivatives for $j=u,v$ & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgedetmetric]{p.\,\pageref*{n:GRhodgedetmetric}}\\
+$F_x(z)$ & logarithm of the squared norm of $b$ in the varying metric & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgelogmetric]{p.\,\pageref*{n:GRhodgelogmetric}}\\
+$k_1$, $k_2$ & independent rotations with Haar law in the circle average & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgerotations]{p.\,\pageref*{n:GRhodgerotations}}\\
+$B$, $\mathbf H_V$ & metric comparison operator from the centre and induced metric on $V$ & \hyperref[sec:hodge]{\S\ref*{sec:hodge}} & \hyperref[n:GRhodgecomparison]{p.\,\pageref*{n:GRhodgecomparison}}\\
+$\mathsf L$, $\Omega$ & relative cohomology $H^1(S,\Sigma;\R)$ and intersection form & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:Lrel]{p.\,\pageref*{n:Lrel}}\\
+$M_\gamma$, $B_\gamma$ & period action and fibre transport of a monodromy & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:Mgamma]{p.\,\pageref*{n:Mgamma}}\\
+$F_\rho$ & polynomial representing a flat projector & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:Frho]{p.\,\pageref*{n:Frho}}\\
+$P_0+D$ (\S\ref*{sec:poly}) & affine hull of the essential range of the projector on a plaque; not the metric $D(z)$ of \S\ref*{sec:hodge} & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:POLYaffine]{p.\,\pageref*{n:POLYaffine}}\\
+$x,y$ & real and imaginary periods in the marked chart, with $\Omega(x,y)=1$ & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolyperiods]{p.\,\pageref*{n:GRpolyperiods}}\\
+$\gamma$ & loop inducing base monodromy and acting on characters & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolyloop]{p.\,\pageref*{n:GRpolyloop}}\\
+$P$, $P_\rho$ & flat orthogonal projector and its expression at fixed character & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolyprojector]{p.\,\pageref*{n:GRpolyprojector}}\\
+$d$ & common homogeneous degree in the two period variables & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolydegree]{p.\,\pageref*{n:GRpolydegree}}\\
+$\End(V_\rho)$ & endomorphisms of the tensor fibre, the values of $F_\rho$ & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolyend]{p.\,\pageref*{n:GRpolyend}}\\
+stable and unstable plaques & local slices of the area-one locus fixing respectively $x$ and $y$ & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolyplaque]{p.\,\pageref*{n:GRpolyplaque}}\\
+$(0,v)$ & tangent vector to the stable plaque with $\Omega(x,v)=0$ & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolyplaqdir]{p.\,\pageref*{n:GRpolyplaqdir}}\\
+AGY norm & supremum of the relative period variations divided by saddle connection lengths & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolyagynorm]{p.\,\pageref*{n:GRpolyagynorm}}\\
+$\gamma$ & saddle connection of the initial surface in the norm formula & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolysaddle]{p.\,\pageref*{n:GRpolysaddle}}\\
+$z$ & point recurrent under the unit-time map & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolyrecurrent]{p.\,\pageref*{n:GRpolyrecurrent}}\\
+$b$, $v_0$ & limit of the transported tangent norms and a subsequential limit vector at returns & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolylimitnorm]{p.\,\pageref*{n:GRpolylimitnorm}}\\
+relative kernel & classes vanishing on absolute cycles, given by functions on the zeros modulo constants & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolykernel]{p.\,\pageref*{n:GRpolykernel}}\\
+oscillation norm & difference between the largest and smallest values on the zeros & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolyoscillation]{p.\,\pageref*{n:GRpolyoscillation}}\\
+$N$ & length of a contracting block on a set of positive measure & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolyblock]{p.\,\pageref*{n:GRpolyblock}}\\
+$c$, $j$ & fixed exponential contraction rate and integer time & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolydecay]{p.\,\pageref*{n:GRpolydecay}}\\
+$z,z'$ & two endpoints in a common plaque at fixed character & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolysegend]{p.\,\pageref*{n:GRpolysegend}}\\
+$\mathbf H$, $A^{*_{\mathbf H}}$ & inner product in the least squares argument and adjoint with respect to that product & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolyhilbert]{p.\,\pageref*{n:GRpolyhilbert}}\\
+$R_{\mathbf H}(A)$ & skew-adjoint part of $A$ used to recover the orthogonal projector & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolyskew]{p.\,\pageref*{n:GRpolyskew}}\\
+$k$, $d$ & tensor degree bound and derivative order chosen so that $dc>2k$ & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolydegreebound]{p.\,\pageref*{n:GRpolydegreebound}}\\
+$C_z$ & pointwise comparison constant in the derivative bound & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolypointbound]{p.\,\pageref*{n:GRpolypointbound}}\\
+$s$ & area before normalizing the periods in the product box & \hyperref[sec:poly]{\S\ref*{sec:poly}} & \hyperref[n:GRpolyarea]{p.\,\pageref*{n:GRpolyarea}}\\
+$\mathcal P$ & scalar polynomials of bidegree $(d,d)$ on pairs of relative periods & \hyperref[sec:inv]{\S\ref*{sec:inv}} & \hyperref[n:GRinvpolyspace]{p.\,\pageref*{n:GRinvpolyspace}}\\
+two actions & precomposition in period variables and conjugation on endomorphisms & \hyperref[sec:inv]{\S\ref*{sec:inv}} & \hyperref[n:GRinvactions]{p.\,\pageref*{n:GRinvactions}}\\
+$h$ & nonzero exponent of the twist induced by the loop & \hyperref[sec:inv]{\S\ref*{sec:inv}} & \hyperref[n:GRinvtwistpower]{p.\,\pageref*{n:GRinvtwistpower}}\\
+$K_0$ & kernel of the restriction from relative to absolute cohomology & \hyperref[sec:inv]{\S\ref*{sec:inv}} & \hyperref[n:GRinvrelker]{p.\,\pageref*{n:GRinvrelker}}\\
+$J_c$ & nilpotent logarithm of the unipotent map on relative periods & \hyperref[sec:inv]{\S\ref*{sec:inv}} & \hyperref[n:GRinvlogmono]{p.\,\pageref*{n:GRinvlogmono}}\\
+$\Lambda$ & kernel of the exponential map from $\ft$ to $T$ & \hyperref[sec:inv]{\S\ref*{sec:inv}} & \hyperref[n:GRinvtorus]{p.\,\pageref*{n:GRinvtorus}}\\
+$s$ & coordinate in $\ft/\Lambda$ for the recurrence argument & \hyperref[sec:inv]{\S\ref*{sec:inv}} & \hyperref[n:GRinvtoruscoord]{p.\,\pageref*{n:GRinvtoruscoord}}\\
+$(J_c,hN_c)$ & infinitesimal generator fixing the polynomial $F_\rho$ & \hyperref[sec:inv]{\S\ref*{sec:inv}} & \hyperref[n:GRinvpair]{p.\,\pageref*{n:GRinvpair}}\\
+$\mathfrak j$ & Lie algebra generated by the infinitesimal pairs & \hyperref[sec:inv]{\S\ref*{sec:inv}} & \hyperref[n:GRinvjoint]{p.\,\pageref*{n:GRinvjoint}}\\
+$\mathfrak p$ & endomorphisms killing $K_0$ and inducing infinitesimal symplectic maps on the quotient & \hyperref[sec:inv]{\S\ref*{sec:inv}} & \hyperref[n:GRinvperiodalgebra]{p.\,\pageref*{n:GRinvperiodalgebra}}\\
+$\mathfrak d$ & period projection of $\mathfrak j$ in the hypothetical graph case & \hyperref[sec:inv]{\S\ref*{sec:inv}} & \hyperref[n:GRinvgraphalg]{p.\,\pageref*{n:GRinvgraphalg}}\\
+$\Hom(\mathsf L/K_0,K_0)$ & abelian ideal of period maps with image in the relative kernel & \hyperref[sec:inv]{\S\ref*{sec:inv}} & \hyperref[n:GRinvabelian]{p.\,\pageref*{n:GRinvabelian}}\\
+$\spl(2g,\R)$ & symplectic Lie algebra on absolute cohomology & \hyperref[sec:inv]{\S\ref*{sec:inv}} & \hyperref[n:GRinvabsolute]{p.\,\pageref*{n:GRinvabsolute}}\\
+$A(g,x)$, $A^\vee(g,x)$ & transport on $V$ and on the dual $V^*$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GAPtransport]{p.\,\pageref*{n:GAPtransport}}\\
+$P^\pm$, $p$, $q$ & stabilizers in $G$ of the points $p=[1:0]$, $q=[0:1]$ of $\mathbb P^1$; not the projector $P$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GAPpoles]{p.\,\pageref*{n:GAPpoles}}\\
+$\nu_x$, $\nu^-_x$ & equivariant boundary laws on $\mathbb P(V_x)$ and $\mathbb P(V_x^*)$ at the poles $p$ and $q$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GAPnu]{p.\,\pageref*{n:GAPnu}}\\
+$\beta_x$, $\beta^-_x$, $\sigma$ & angular averages of the boundary laws; rotation-invariant probability on $\mathbb P^1$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GAPbeta]{p.\,\pageref*{n:GAPbeta}}\\
+$y_j$, $T_j$ & return points $a_{-j}x$ and the transport $A(a_j,y_j)$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GAPopp]{p.\,\pageref*{n:GAPopp}}\\
+$W_x$, $W'_x$, $\ell$ & spans of $\nu_x$ and $\nu^-_x$, and their common dimension & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GAPspans]{p.\,\pageref*{n:GAPspans}}\\
+$Q_x(s)$ & restriction of $\nu^-_{x,s}$ to $W_x$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GAPrestricted]{p.\,\pageref*{n:GAPrestricted}}\\
+$D(x,b)$ & Wasserstein distance between $Q_x(q)$ and $Q_x(u_bq)$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GAPdistance]{p.\,\pageref*{n:GAPdistance}}\\
+$M_{x,s}$ & inverse metric ray of the law $\nu^-_{x,s}$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GAPtensors]{p.\,\pageref*{n:GAPtensors}}\\
+$U_x$, $\gamma$, $\delta$ & annihilator of $W'_x$; exponent on $W$ and top exponent on $U$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GAPsep]{p.\,\pageref*{n:GAPsep}}\\
+$R_j(x)$ & ratio of the norms of $T_j$ on $U$ and on $W$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GAPratio]{p.\,\pageref*{n:GAPratio}}\\
+$f$ & increment function on the lift to the Oseledets space of $U$ with forward exponent $\delta$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GAPincrement]{p.\,\pageref*{n:GAPincrement}}\\
+$L$, $F$, $h$ (\S\ref*{sec:gaps}) & first return map, induced sum of $f$, and $\sup_jS_jF$; not $\mathsf L$ or $F_\rho$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GAPinduce]{p.\,\pageref*{n:GAPinduce}}\\
+$V_i$ & span of isotropic $i$-vectors in $\Lambda^iE$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GAPVi]{p.\,\pageref*{n:GAPVi}}\\
+$x$ & point of the flat bundle $\cX$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsbase]{p.\,\pageref*{n:GRgapsbase}}\\
+$V$, $V^*$ & real symplectic-group module under study and its dual & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsmodule]{p.\,\pageref*{n:GRgapsmodule}}\\
+proximal action & action with a simple real eigenvalue strictly largest in modulus & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsprox]{p.\,\pageref*{n:GRgapsprox}}\\
+Pl\"ucker line & line spanned by the exterior product of a basis of the subspace & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsplucker]{p.\,\pageref*{n:GRgapsplucker}}\\
+$\mathbb P(V_x)$ & space of real lines in $V_x$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsproj]{p.\,\pageref*{n:GRgapsproj}}\\
+$s$ & projective direction obtained by rotating the pole & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsdir]{p.\,\pageref*{n:GRgapsdir}}\\
+$\nu_{x,s}$, $\nu^-_{x,s}$ & laws transported to the direction $s$ from $p$ and $q$, respectively & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsrotlaw]{p.\,\pageref*{n:GRgapsrotlaw}}\\
+$A_*\nu$ & pushforward of a law by the projective action of the transport & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsimage]{p.\,\pageref*{n:GRgapsimage}}\\
+proper law & probability giving zero mass to every proper projective subspace & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsproper]{p.\,\pageref*{n:GRgapsproper}}\\
+$\rho_0$ & probability equivalent to Haar measure and invariant under rotations on both sides & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsgroupdist]{p.\,\pageref*{n:GRgapsgroupdist}}\\
+$m_k(x)$ & largest mass that $\beta_x$ gives a projectivized $k$-plane & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsmaxmass]{p.\,\pageref*{n:GRgapsmaxmass}}\\
+$t$, $\epsilon$ & slope at the pole and scale $e^{-2j}$ of the angular density & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsslope]{p.\,\pageref*{n:GRgapsslope}}\\
+$T$ & subsequential limit of the norm-one transports at returns & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsranklim]{p.\,\pageref*{n:GRgapsranklim}}\\
+$T_*$ & pushforward by a possibly singular linear map off its projectivized kernel & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapssingular]{p.\,\pageref*{n:GRgapssingular}}\\
+$\xi$ & proper law on lines used to define the conformal inner product & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapslaw]{p.\,\pageref*{n:GRgapslaw}}\\
+$B$, $[v]$ & positive definite matrix of determinant one and line represented by $v$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsminimizer]{p.\,\pageref*{n:GRgapsminimizer}}\\
+$L$ & logarithm of the largest eigenvalue of $B$ in the coercivity estimate & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapstoplog]{p.\,\pageref*{n:GRgapstoplog}}\\
+$\eta_0$, $\epsilon_0$ & bound on the mass of each equatorial strip and its uniform half-width & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsstrip]{p.\,\pageref*{n:GRgapsstrip}}\\
+$W_x^\circ$ & annihilator of $W_x$ in the dual space & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsann]{p.\,\pageref*{n:GRgapsann}}\\
+$S_x$ & smallest linear subspace containing almost every ray $M_{x,s}$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsspan]{p.\,\pageref*{n:GRgapsspan}}\\
+$M$ & nonzero positive semidefinite representative of an inverse metric ray & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsrepresentative]{p.\,\pageref*{n:GRgapsrepresentative}}\\
+$v$, $z$ & dominant eigenvector in the dual and eigenfunctional normalized by $v(z)=1$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsdom]{p.\,\pageref*{n:GRgapsdom}}\\
+$\mathcal B$ & positive-measure compact set used for returns in the separation argument & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsreturnbox]{p.\,\pageref*{n:GRgapsreturnbox}}\\
+projective lift & invariant probability on lines in the top Oseledets space of $U$ over the event & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapslift]{p.\,\pageref*{n:GRgapslift}}\\
+$S_jF$ & sum of $F$ for $j$ iterates of the first return map, starting at time zero & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsbirkhoff]{p.\,\pageref*{n:GRgapsbirkhoff}}\\
+$d$, $F^-$ & nonnegative defect in the coboundary identity and the negative part of $F$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsdeficit]{p.\,\pageref*{n:GRgapsdeficit}}\\
+$e_j,f_j$ & paired vectors in a Darboux basis & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsdarboux]{p.\,\pageref*{n:GRgapsdarboux}}\\
+$s_j$ & ordered positive logarithms for the chosen diagonal symplectic element & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapsweights]{p.\,\pageref*{n:GRgapsweights}}\\
+$s_j$ & nonnegative singular logarithms of the symplectic transport in Hodge frames & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapssinglogs]{p.\,\pageref*{n:GRgapssinglogs}}\\
+$\SU(n)$ & special unitary group on $\C^n$ & \hyperref[sec:gaps]{\S\ref*{sec:gaps}} & \hyperref[n:GRgapssun]{p.\,\pageref*{n:GRgapssun}}\\
+\end{longtable}}
+
+\end{document}
